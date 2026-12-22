@@ -1,0 +1,33 @@
+---
+title: "Errors and retries"
+description: "What the error codes mean"
+---
+
+## Demand partners
+
+| Error | HTTP | Retry? | What it means |
+| --- | --- | --- | --- |
+| unauthorized | 401 | No | The key or the signature is wrong, or the key was revoked. |
+| forbidden | 403 | No | Your key may not do this. |
+| not found | 404 | No | No such customer, market, quote or trade. |
+| conflict | 409 | No | The quote was used or expired, the wallet is short, or the reference was used before. Read the `detail`. |
+| validation_error | 422 | No | The request did not pass checks. |
+| rate_limited | 429 | Yes | Slow down and try again. |
+| unavailable | 503 | Yes | Try again. **The call may still have gone through.** Retry with the same `Idempotency-Key` and the same body, never a new one. |
+
+## Market makers
+
+| Error | HTTP | Retry? | What it means |
+| --- | --- | --- | --- |
+| INVALID_ORDER | 400 | No | The price, size or fields are wrong. |
+| STALE_STATE | 409 | No | Your session or the market state is out of date. Start a new session and read again. |
+| MARKET_NOT_OPEN | 409 | No | The market is closed to trading. |
+| ORDER_NOT_CANCELLABLE | 409 | No | The order is already filled or cancelled. |
+| ORDER_NOT_FOUND | 404 | No | No such order. |
+| MARKET_NOT_FOUND | 404 | No | No such market. |
+| forbidden | 403 | No | Your key may not do this. |
+| validation_error | 422 | No | The request did not pass checks. |
+| rate_limited | 429 | Yes | Slow down and try again. |
+| upstream_unavailable | 503 | Yes | Try again. **The order may still have gone through.** Retry with the same `Idempotency-Key` and the same body, never a new one. |
+
+<Note>On a 503 the call may still have gone through. Retry with the same `Idempotency-Key` and the same body, never a new one.</Note>

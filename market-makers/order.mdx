@@ -1,0 +1,56 @@
+---
+title: "Place an order"
+description: "POST /v1/mm/markets/{market_id}/orders"
+---
+
+<Info>Key permission needed: **Place orders**</Info>
+
+Post a buy or sell order at a price you choose. It waits on the book until someone trades against it, or you cancel it.
+
+## Path and query
+
+| Name | Where | What it is |
+| --- | --- | --- |
+| `market_id` (required) | path | The market. |
+
+## Body
+
+| Field | Type | What it is |
+| --- | --- | --- |
+| `account_id` (required) | string | One of your accounts. |
+| `outcome_id` (required) | string | Which outcome to trade. |
+| `side` (required) | string | `BUY` or `SELL`. |
+| `price` (required) | string | A decimal in quotes. Must fit the market's price step. |
+| `quantity` (required) | string | A decimal in quotes. Must fit the market's size step. |
+| `client_order_id` (required) | string | Your own id for this order. Up to 255 characters. |
+| `post_only` | boolean | If true, the order only rests on the book and is refused if it would match straight away. Default false. |
+| `time_in_force` | string | `GTC` stays until cancelled (default). `IOC` fills what it can now and drops the rest. `FOK` fills fully now or not at all. |
+| `session_epoch` | integer | The number from your session. |
+| `min_fill_quantity` | string | Default "0". |
+| `expected_state_version` | integer | Refuse the order if the market state has moved on since you read it. |
+
+## Example
+
+```bash Request
+curl -X POST "BASE_URL/v1/mm/markets/mkt_01/orders" \
+  -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG" \
+  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Content-Type: application/json" \
+  -d '{"account_id":"acct_8f3a21","outcome_id":"yes","side":"BUY","price":"0.55","quantity":"100","post_only":true,"client_order_id":"bot-1-0001","session_epoch":3}'
+```
+
+```json Answer
+{
+  "command_status": "ACCEPTED",
+  "market_id": "mkt_01",
+  "order_id": "ord_91c",
+  "outcome_id": "yes",
+  "side": "BUY",
+  "order_type": "LIMIT",
+  "order_status": "OPEN",
+  "requested_quantity": "100",
+  "filled_quantity": "0",
+  "remaining_quantity": "100",
+  "trade_ids": []
+}
+```

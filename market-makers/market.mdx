@@ -1,0 +1,33 @@
+---
+title: "Get one market"
+description: "GET /v1/mm/markets/{market_id}"
+---
+
+<Info>Key permission needed: **See markets, orders and balances**</Info>
+
+The details of a single market: outcomes, price step, size step, minimum order value and when it closes.
+
+## Path and query
+
+| Name | Where | What it is |
+| --- | --- | --- |
+| `market_id` (required) | path | The market. |
+
+## Example
+
+```bash Request
+curl -X GET "BASE_URL/v1/mm/markets/mkt_01" \
+  -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG"
+```
+
+```json Answer
+{
+  "market_id": "mkt_01",
+  "title": "Will it rain in Lagos on Friday?",
+  "status": "OPEN",
+  "outcome_ids": ["yes", "no"],
+  "price_tick": "0.01",
+  "quantity_lot": "1",
+  "closes_at": "2026-11-27T12:00:00Z"
+}
+```

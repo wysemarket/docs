@@ -1,0 +1,49 @@
+---
+title: "List markets"
+description: "GET /v1/markets"
+---
+
+<Info>Key permission needed: **Read markets**</Info>
+
+The markets your customers can trade.
+
+## Path and query
+
+| Name | Where | What it is |
+| --- | --- | --- |
+| `status` | query | Only markets with this status. |
+| `page` | query | Page number. Starts at 1. |
+| `limit` | query | Markets per page. 1 to 100. Default 50. |
+
+## Example
+
+```bash Request
+curl -X GET "BASE_URL/v1/markets" \
+  -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG"
+```
+
+```json Answer
+{
+  "data": [
+    {
+      "market_id": "01a23714-ac8e-7831-8c2b-3dcdc21822b2",
+      "title": "Will wyse do giveaway ?",
+      "description": "Will Wyse do a giveaway?",
+      "rules": "Resolves YES if Wyse runs a giveaway.",
+      "status": "ACTIVE",
+      "outcomes": [
+        "YES",
+        "NO"
+      ],
+      "end_date": null,
+      "tags": [
+        "entertainment"
+      ],
+      "trading_fee_bps": 150,
+      "payout_per_share": "1",
+      "currency": "NGN"
+    }
+  ],
+  "next_cursor": null
+}
+```

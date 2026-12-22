@@ -1,0 +1,33 @@
+---
+title: "Account state in a market"
+description: "GET /v1/mm/accounts/{account_id}/markets/{market_id}/state"
+---
+
+<Info>Key permission needed: **See markets, orders and balances**</Info>
+
+Everything about one account in one market in a single call: cash, positions and open orders.
+
+## Path and query
+
+| Name | Where | What it is |
+| --- | --- | --- |
+| `account_id` (required) | path | One of your accounts. |
+| `market_id` (required) | path | The market. |
+
+## Example
+
+```bash Request
+curl -X GET "BASE_URL/v1/mm/accounts/acct_8f3a21/markets/mkt_01/state" \
+  -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG"
+```
+
+```json Answer
+{
+  "market_id": "mkt_01",
+  "account_id": "acct_8f3a21",
+  "state_version": 77,
+  "cash": { "available": "38000.00", "locked": "0.00", "total": "50000.00" },
+  "outcomes": [{ "outcome_id": "yes", "available_quantity": "100", "reserved_quantity": "0" }],
+  "orders": []
+}
+```

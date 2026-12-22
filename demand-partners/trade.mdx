@@ -1,0 +1,51 @@
+---
+title: "Get a trade"
+description: "GET /v1/executions/{execution_id}"
+---
+
+<Info>Key permission needed: **Read trades**</Info>
+
+The state of a trade you placed.
+
+## Path and query
+
+| Name | Where | What it is |
+| --- | --- | --- |
+| `execution_id` (required) | path | The trade. |
+
+## Example
+
+```bash Request
+curl -X GET "BASE_URL/v1/executions/exe_55d1" \
+  -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG"
+```
+
+```json Answer
+{
+  "state": "completed",
+  "currency": "NGN",
+  "market_id": "01a23714-ac8e-7831-8c2b-3dcdc21822b2",
+  "account_id": "81dcc18e-f394-4d99-b633-67ab16b6e6a5",
+  "command_id": "4446c253-e51a-441e-869d-4566e355e1ad",
+  "selections": [
+    {
+      "fee": "14.99999962",
+      "side": "BUY",
+      "shares": "1989.90170000",
+      "status": "completed",
+      "outcome": "YES",
+      "order_id": "ord_5743541153e77989986fe5d50b066cbf",
+      "trade_ids": [
+        "trd_f0fec578d39722fa47a35c5084b39479"
+      ],
+      "actual_spend": "999.99997510",
+      "actual_credit": "0.00000000",
+      "average_price": "0.49499931",
+      "estimated_return": "1989.90170000"
+    }
+  ],
+  "execution_id": "4446c253-e51a-441e-869d-4566e355e1ad",
+  "processed_at": "2026-12-02T18:55:59.967534Z",
+  "reservation_reference": "order-5001"
+}
+```

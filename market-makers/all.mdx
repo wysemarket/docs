@@ -1,0 +1,40 @@
+---
+title: "Cancel all orders"
+description: "POST /v1/mm/markets/{market_id}/orders/cancel-all"
+---
+
+<Info>Key permission needed: **Cancel orders**</Info>
+
+Your emergency stop. Cancels every open order of the account in the market, or only one outcome if you give `outcome_id`.
+
+## Path and query
+
+| Name | Where | What it is |
+| --- | --- | --- |
+| `market_id` (required) | path | The market. |
+
+## Body
+
+| Field | Type | What it is |
+| --- | --- | --- |
+| `account_id` (required) | string | One of your accounts. |
+| `outcome_id` | string | Only cancel orders on this outcome. |
+| `session_epoch` | integer | The number from your session. |
+
+## Example
+
+```bash Request
+curl -X POST "BASE_URL/v1/mm/markets/mkt_01/orders/cancel-all" \
+  -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG" \
+  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Content-Type: application/json" \
+  -d '{"account_id":"acct_8f3a21"}'
+```
+
+```json Answer
+{
+  "market_id": "mkt_01",
+  "account_id": "acct_8f3a21",
+  "results": [{ "order_id": "ord_91c", "status": "CANCELLED" }]
+}
+```

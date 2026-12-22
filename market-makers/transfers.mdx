@@ -1,0 +1,40 @@
+---
+title: "Transfers"
+description: "GET /v1/treasury/transfers"
+---
+
+<Info>Key permission needed: **See wallet and transfers**</Info>
+
+Your top-ups, withdrawals and moves between the wallet and trading accounts. Amounts are in kobo. If there are more than 100, the answer carries a `next_cursor`; send it as `cursor` to get the next page.
+
+## Path and query
+
+| Name | Where | What it is |
+| --- | --- | --- |
+| `kind` | query | Only this kind: `funding`, `withdrawal`, `move_in` or `move_out`. |
+| `cursor` | query | From the last answer's `next_cursor`. |
+
+## Example
+
+```bash Request
+curl -X GET "BASE_URL/v1/treasury/transfers" \
+  -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG"
+```
+
+```json Answer
+{
+  "data": [
+    {
+      "transfer_id": "d0a1c2e4",
+      "kind": "funding",
+      "state": "credited",
+      "amount_kobo": "5000000",
+      "currency": "NGN",
+      "reference": "partner-fund-d0a1c2e4",
+      "destination": { "kind": "wallet", "id": "main", "label": "Main wallet" },
+      "created_at": "2026-11-21T15:20:00Z"
+    }
+  ],
+  "next_cursor": null
+}
+```

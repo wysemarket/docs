@@ -1,0 +1,30 @@
+---
+title: "List trades"
+description: "GET /v1/executions"
+---
+
+<Info>Key permission needed: **Read trades**</Info>
+
+The trades you placed, newest first.
+
+## Path and query
+
+| Name | Where | What it is |
+| --- | --- | --- |
+| `account_id` | query | Only this customer. |
+| `market_id` | query | Only this market. |
+| `cursor` | query | From the last answer's `next_cursor`. |
+
+## Example
+
+```bash Request
+curl -X GET "BASE_URL/v1/executions" \
+  -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG"
+```
+
+```json Answer
+{
+  "data": [{ "execution_id": "exe_55d1", "state": "filled" }],
+  "next_cursor": null
+}
+```

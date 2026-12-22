@@ -1,0 +1,37 @@
+---
+title: "Order book"
+description: "GET /v1/mm/markets/{market_id}/book"
+---
+
+<Info>Key permission needed: **See markets, orders and balances**</Info>
+
+The buy orders (bids) and sell orders (asks) waiting on each outcome.
+
+## Path and query
+
+| Name | Where | What it is |
+| --- | --- | --- |
+| `market_id` (required) | path | The market. |
+| `depth` | query | Price levels per side. 1 to 500. Default 50. |
+
+## Example
+
+```bash Request
+curl -X GET "BASE_URL/v1/mm/markets/mkt_01/book" \
+  -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG"
+```
+
+```json Answer
+{
+  "market_id": "mkt_01",
+  "sequence": 1042,
+  "state_version": 77,
+  "outcomes": [
+    {
+      "outcome_id": "yes",
+      "bids": [{ "price": "0.54", "quantity": "300" }],
+      "asks": [{ "price": "0.57", "quantity": "250" }]
+    }
+  ]
+}
+```

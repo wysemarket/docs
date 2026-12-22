@@ -1,0 +1,41 @@
+---
+title: "Start a session"
+description: "POST /v1/mm/markets/{market_id}/sessions"
+---
+
+<Info>Key permission needed: **Place orders**</Info>
+
+Before you place orders in a market, start a session for the account. You get a `session_epoch`. Send it with your orders. If you start a newer session, orders that carry the old number are refused. This stops an old copy of your software from trading by mistake. Once Wyse stores a higher fence, a request with a lower fence returns HTTP 409 with `STALE_COORDINATOR` and `retryable: false`, even when replaying a previously successful request. Reuse the original body and `Idempotency-Key` on retries while you still hold the lease.
+
+## Path and query
+
+| Name | Where | What it is |
+| --- | --- | --- |
+| `market_id` (required) | path | The market. |
+
+## Body
+
+| Field | Type | What it is |
+| --- | --- | --- |
+| `account_id` (required) | string | One of your accounts. |
+| `coordinator_fence` | integer | 0 to 9223372036854775807. When coordinating maker processes, use a monotonically increasing ownership generation per trading account and market. Send it every time you acquire a session. |
+
+## Example
+
+```bash Request
+curl -X POST "BASE_URL/v1/mm/markets/mkt_01/sessions" \
+  -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG" \
+  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Content-Type: application/json" \
+  -d '{"account_id":"acct_8f3a21"}'
+```
+
+```json Answer
+{
+  "market_id": "mkt_01",
+  "account_id": "acct_8f3a21",
+  "session_epoch": 3,
+  "sequence": 1042,
+  "state_version": 77
+}
+```

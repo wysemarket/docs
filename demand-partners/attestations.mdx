@@ -1,0 +1,39 @@
+---
+title: "List identity checks"
+description: "GET /v1/accounts/{account_id}/attestations"
+---
+
+<Info>Key permission needed: **Read customers**</Info>
+
+The identity checks you have sent for a customer, oldest first. The last one counts.
+
+## Path and query
+
+| Name | Where | What it is |
+| --- | --- | --- |
+| `account_id` (required) | path | Your customer's account id from Register a customer. |
+| `after` | query | How many to skip. Use the `next_cursor` from the last answer. |
+
+## Example
+
+```bash Request
+curl -X GET "BASE_URL/v1/accounts/acct_8f3a21/attestations" \
+  -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG"
+```
+
+```json Answer
+{
+  "data": [
+    {
+      "tier": "basic",
+      "jurisdiction": "NG",
+      "screening": "clear",
+      "verified_at": "2026-01-01T00:00:00Z",
+      "expires_at": "2027-01-01T00:00:00Z",
+      "evidence_reference": "kyc-record-1001",
+      "attestation_id": "att_4c2e"
+    }
+  ],
+  "next_cursor": null
+}
+```

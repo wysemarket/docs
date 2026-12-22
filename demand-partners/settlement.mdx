@@ -1,0 +1,37 @@
+---
+title: "Get a settlement"
+description: "GET /v1/settlements/{settlement_id}"
+---
+
+<Info>Key permission needed: **Read customers**</Info>
+
+One settlement, by its id. `GET /v1/payouts/{payout_id}` gives the same answer.
+
+## Path and query
+
+| Name | Where | What it is |
+| --- | --- | --- |
+| `settlement_id` (required) | path | The settlement. |
+
+## Example
+
+```bash Request
+curl -X GET "BASE_URL/v1/settlements/pay_8a1c" \
+  -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG"
+```
+
+```json Answer
+{
+  "account_id": "81dcc18e-f394-4d99-b633-67ab16b6e6a5",
+  "payable_id": "pay_8a1c",
+  "command_id": "cmd_3f9d",
+  "market_id": "01a23714-ac8e-7831-8c2b-3dcdc21822b2",
+  "amount": "1989.90170000",
+  "kind": "settlement",
+  "winning_outcome": "YES",
+  "market_status": "RESOLVED",
+  "status": "paid",
+  "created_at": "2026-12-03T09:00:00Z",
+  "settled_at": "2026-12-03T09:00:02Z"
+}
+```

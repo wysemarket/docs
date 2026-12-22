@@ -1,0 +1,62 @@
+---
+title: "Authentication"
+description: "How to sign every request"
+---
+
+Every call goes to the Wyse API address and carries these headers.
+
+| Header | What to send |
+| --- | --- |
+| X-API-Key | Your key ID, like `pk_f8cb76f7…`. |
+| X-Timestamp | The time now, in seconds since 1970. It must be within 60 seconds of Wyse's clock. |
+| X-API-Version | Always `v1`. |
+| X-Signature | The signature of the request. See Sign a request. |
+| Idempotency-Key | A new unique value for every POST. Required on sessions, orders, cancels and complete sets. |
+
+## Sign a request
+
+Wyse checks that each call really came from you by checking a signature made with your secret.
+
+1. Join these lines with a new line between them: `wyse-partner-hmac-v1`, `v1`, the method in capitals, the path **with its query string**, the key ID, the timestamp, the idempotency key (empty for GET), and the SHA-256 of the body (of an empty body for GET). Market makers add one more line after `v1`: the environment.
+2. Make an HMAC with SHA-256 using your secret. Write the result in lowercase hex.
+3. Put it in `X-Signature` with the other headers.
+
+```python Python
+import hashlib, hmac, time, uuid, json, requests
+
+BASE_URL = "BASE_URL"
+KEY_ID   = "pk_..."            # from API keys
+SECRET   = "..."               # shown once when you created the key
+
+def call(method, target, body=None, post=False):
+    # target is the path INCLUDING the query string, exactly as sent
+    raw = json.dumps(body, separators=(",", ":")).encode() if body is not None else b""
+    ts = str(int(time.time()))
+    idem = str(uuid.uuid4()) if post else ""
+    canonical = "\n".join([
+        "wyse-partner-hmac-v1", "v1", method.upper(), target,
+        KEY_ID, ts, idem, hashlib.sha256(raw).hexdigest(),
+    ])
+    sig = hmac.new(SECRET.encode(), canonical.encode(), hashlib.sha256).hexdigest()
+    headers = {
+        "X-API-Key": KEY_ID, "X-Timestamp": ts, "X-API-Version": "v1",
+        "X-Signature": sig,
+        "Content-Type": "application/json", "Idempotency-Key": idem,
+    }
+    return requests.request(method, BASE_URL + target, data=raw, headers=headers)
+
+print(call("GET", "/v1/markets").json())
+```
+
+<Warning>Keep the secret on your server. If it leaks, revoke the key and make a new one.</Warning>
+
+## What a key is allowed to do
+
+| Permission | Lets you |
+| --- | --- |
+| Register customers | Register a customer. |
+| Read customers | Find customers, and read their balances, positions transactions and settlements. |
+| Read markets | List markets, and read the order book, price history and candles. |
+| Read trades | Preview a trade, and read quotes and trades. |
+| Place trades | Get a quote and place a trade. |
+

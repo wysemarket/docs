@@ -1,72 +1,119 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "name": "Wyse",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#FF5314",
+    "light": "#FF5314",
+    "dark": "#191718"
   },
   "favicon": "/favicon.svg",
-  "navigation": {
-    "pages": [
-      {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
-        ]
-      }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
   "logo": {
     "light": "/logo/light.svg",
     "dark": "/logo/dark.svg"
   },
-  "navbar": {
-    "links": [
+  "navigation": {
+    "tabs": [
       {
-        "label": "Support",
-        "href": "mailto:support@mintlify.com"
+        "tab": "Home",
+        "pages": [
+          "index"
+        ]
+      },
+      {
+        "tab": "Partner API",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": [
+              "partner-api/introduction",
+              "partner-api/authentication",
+              "partner-api/errors"
+            ]
+          },
+          {
+            "group": "Demand: Customers",
+            "pages": [
+              "demand-partners/register",
+              "demand-partners/lookup",
+              "demand-partners/account",
+              "demand-partners/attest",
+              "demand-partners/attestations",
+              "demand-partners/restrict",
+              "demand-partners/limits",
+              "demand-partners/setlimit",
+              "demand-partners/balances",
+              "demand-partners/positions",
+              "demand-partners/transactions",
+              "demand-partners/settlements",
+              "demand-partners/settlement"
+            ]
+          },
+          {
+            "group": "Demand: Markets",
+            "pages": [
+              "demand-partners/markets",
+              "demand-partners/market",
+              "demand-partners/book",
+              "demand-partners/history",
+              "demand-partners/candles"
+            ]
+          },
+          {
+            "group": "Demand: Trading",
+            "pages": [
+              "demand-partners/preview",
+              "demand-partners/quote",
+              "demand-partners/getquote",
+              "demand-partners/execute",
+              "demand-partners/trade",
+              "demand-partners/trades"
+            ]
+          },
+          {
+            "group": "Market makers: See things",
+            "pages": [
+              "market-makers/accounts",
+              "market-makers/balances",
+              "market-makers/markets",
+              "market-makers/market",
+              "market-makers/book",
+              "market-makers/state",
+              "market-makers/snapshot",
+              "market-makers/snapshots",
+              "market-makers/positions",
+              "market-makers/orders",
+              "market-makers/trades",
+              "market-makers/pnl",
+              "market-makers/marks"
+            ]
+          },
+          {
+            "group": "Market makers: Place orders",
+            "pages": [
+              "market-makers/session",
+              "market-makers/order",
+              "market-makers/sets"
+            ]
+          },
+          {
+            "group": "Market makers: Cancel orders",
+            "pages": [
+              "market-makers/cancel",
+              "market-makers/batch",
+              "market-makers/all"
+            ]
+          },
+          {
+            "group": "Market makers: Wallet and updates",
+            "pages": [
+              "market-makers/events",
+              "market-makers/wallet",
+              "market-makers/transfers"
+            ]
+          }
+        ]
       }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
-    }
-  },
-  "contextual": {
-    "options": [
-      "copy",
-      "view",
-      "chatgpt",
-      "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
     ]
-  },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
-    }
   }
 }

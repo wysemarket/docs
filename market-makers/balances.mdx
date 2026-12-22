@@ -1,0 +1,32 @@
+---
+title: "Account balances"
+description: "GET /v1/mm/accounts/{account_id}/balances"
+---
+
+<Info>Key permission needed: **See markets, orders and balances**</Info>
+
+How much cash the account has, how much is held in open orders, and how much you could move out.
+
+## Path and query
+
+| Name | Where | What it is |
+| --- | --- | --- |
+| `account_id` (required) | path | One of your accounts. |
+
+## Example
+
+```bash Request
+curl -X GET "BASE_URL/v1/mm/accounts/acct_8f3a21/balances" \
+  -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG"
+```
+
+```json Answer
+{
+  "account_id": "acct_8f3a21",
+  "cash": "50000.00",
+  "reserved": "12000.00",
+  "locked": "0.00",
+  "withdrawable": "38000.00",
+  "total": "50000.00"
+}
+```

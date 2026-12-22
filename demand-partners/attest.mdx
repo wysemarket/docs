@@ -1,0 +1,49 @@
+---
+title: "Record an identity check"
+description: "POST /v1/accounts/{account_id}/attestations"
+---
+
+<Info>Key permission needed: **Register customers**</Info>
+
+Tell Wyse you have checked who the customer is. **A customer cannot buy until you send a current attestation with `screening` set to `clear`.** Without one, a quote for a BUY is refused with HTTP 403 `current clear attestation required`. `verified_at` must be in the past and `expires_at` in the future. When it runs out, send a new one. Selling is not blocked.
+
+## Path and query
+
+| Name | Where | What it is |
+| --- | --- | --- |
+| `account_id` (required) | path | Your customer's account id from Register a customer. |
+
+## Body
+
+| Field | Type | What it is |
+| --- | --- | --- |
+| `tier` (required) | string | Your own label for the level of check. Up to 40 characters. |
+| `jurisdiction` (required) | string | Two capital letters, like `NG`. |
+| `verified_at` (required) | string | When you checked them. A date and time with a time zone. |
+| `expires_at` (required) | string | When the check runs out. Must be after `verified_at` and in the future. |
+| `screening` (required) | string | `clear`, `pending` or `rejected`. Only `clear` lets the customer buy. |
+| `evidence_reference` (required) | string | Your own reference for the check, like a record id. Up to 200 characters. |
+
+## Example
+
+```bash Request
+curl -X POST "BASE_URL/v1/accounts/acct_8f3a21/attestations" \
+  -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG" \
+  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Content-Type: application/json" \
+  -d '{"tier":"basic","jurisdiction":"NG","verified_at":"2026-01-01T00:00:00Z","expires_at":"2027-01-01T00:00:00Z","screening":"clear","evidence_reference":"kyc-record-1001"}'
+```
+
+```json Answer
+{
+  "tier": "basic",
+  "jurisdiction": "NG",
+  "verified_at": "2026-12-02T18:53:49.276000Z",
+  "expires_at": "2027-12-02T18:54:49.277000Z",
+  "screening": "clear",
+  "evidence_reference": "kyc-record-1001",
+  "attestation_id": "2c132f04-6ecd-4c09-979d-c6bde9ca1d90",
+  "submitted_at": "2026-12-02T18:54:50.640673+00:00",
+  "command_id": "2c132f04-6ecd-4c09-979d-c6bde9ca1d90"
+}
+```

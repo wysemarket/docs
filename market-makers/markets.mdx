@@ -1,0 +1,42 @@
+---
+title: "List markets"
+description: "GET /v1/mm/markets"
+---
+
+<Info>Key permission needed: **See markets, orders and balances**</Info>
+
+The markets you can quote on, with their price step and size step.
+
+## Path and query
+
+| Name | Where | What it is |
+| --- | --- | --- |
+| `status` | query | Only markets with this status. |
+| `page` | query | Page number. Starts at 1. |
+| `limit` | query | Markets per page. 1 to 500. Default 100. |
+
+## Example
+
+```bash Request
+curl -X GET "BASE_URL/v1/mm/markets" \
+  -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG"
+```
+
+```json Answer
+{
+  "markets": [
+    {
+      "market_id": "mkt_01",
+      "title": "Will it rain in Lagos on Friday?",
+      "status": "OPEN",
+      "outcome_ids": ["yes", "no"],
+      "price_tick": "0.01",
+      "quantity_lot": "1",
+      "min_notional": "100",
+      "taker_fee_bps": 150,
+      "closes_at": "2026-11-27T12:00:00Z"
+    }
+  ],
+  "page": 1, "limit": 100, "total": 1
+}
+```

@@ -1,0 +1,36 @@
+---
+title: "Find a customer by your id"
+description: "GET /v1/accounts"
+---
+
+<Info>Key permission needed: **Read customers**</Info>
+
+Finds the account you made for a customer, using your own id. `data` is empty if there is none.
+
+## Path and query
+
+| Name | Where | What it is |
+| --- | --- | --- |
+| `external_ref` (required) | query | Your own id for the customer. |
+
+## Example
+
+```bash Request
+curl -X GET "BASE_URL/v1/accounts" \
+  -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG"
+```
+
+```json Answer
+{
+  "data": [
+    {
+      "account_id": "81dcc18e-f394-4d99-b633-67ab16b6e6a5",
+      "external_ref": "user-1001",
+      "status": "active",
+      "attestation_status": "missing",
+      "created_at": "2026-12-02T18:42:08.108619+00:00"
+    }
+  ],
+  "next_cursor": null
+}
+```

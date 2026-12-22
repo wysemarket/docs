@@ -1,0 +1,40 @@
+---
+title: "Set a customer's limit"
+description: "PUT /v1/accounts/{account_id}/limits"
+---
+
+<Info>Key permission needed: **Register customers**</Info>
+
+Sets how much one customer can have at risk, in kobo. Wyse applies it only up to your own organisation's ceiling.
+
+## Path and query
+
+| Name | Where | What it is |
+| --- | --- | --- |
+| `account_id` (required) | path | Your customer's account id from Register a customer. |
+
+## Body
+
+| Field | Type | What it is |
+| --- | --- | --- |
+| `exposure_limit_kobo` (required) | string | The limit in kobo. Digits in quotes. `0` stops them opening new risk. |
+
+## Example
+
+```bash Request
+curl -X PUT "BASE_URL/v1/accounts/acct_8f3a21/limits" \
+  -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG" \
+  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Content-Type: application/json" \
+  -d '{"exposure_limit_kobo":"10000000"}'
+```
+
+```json Answer
+{
+  "account_id": "cus_7a1f",
+  "limit_atoms": "100000000000",
+  "used_atoms": "0",
+  "remaining_atoms": "100000000000",
+  "binding_scope": "customer"
+}
+```

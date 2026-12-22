@@ -1,0 +1,67 @@
+---
+title: "Get a quote"
+description: "POST /v1/quotes"
+---
+
+<Info>Key permission needed: **Place trades**</Info>
+
+Locks a price for a short time. For a BUY, your organisation wallet must have enough money, or you get HTTP 409. Check `expires_at`, then send the `quote_id` to Place a trade before it runs out.
+
+## Body
+
+| Field | Type | What it is |
+| --- | --- | --- |
+| `account_id` (required) | string | Your customer's account id. |
+| `market_id` (required) | string | The market. |
+| `outcome` (required) | string | The outcome to trade, like `Yes`. |
+| `side` (required) | string | `BUY` or `SELL`. |
+| `amount_kobo` | string | BUY only. How much to spend, in kobo (100 kobo is 1 naira). Digits in quotes. |
+| `shares` | string | SELL only. How many shares to sell. A decimal in quotes. |
+| `currency` | string | Always `NGN`. This is the default. |
+
+## Example
+
+```bash Request
+curl -X POST "BASE_URL/v1/quotes" \
+  -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG" \
+  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Content-Type: application/json" \
+  -d '{"account_id":"cus_7a1f","market_id":"mkt_01","outcome":"Yes","side":"BUY","amount_kobo":"100000"}'
+```
+
+```json Answer
+{
+  "quote_id": "93be79fd-376c-4007-8eda-4d5d5196c515",
+  "account_id": "81dcc18e-f394-4d99-b633-67ab16b6e6a5",
+  "market_id": "01a23714-ac8e-7831-8c2b-3dcdc21822b2",
+  "currency": "NGN",
+  "intent": {
+    "outcome": "YES",
+    "side": "BUY",
+    "amount_kobo": "100000",
+    "shares": null
+  },
+  "terms": {
+    "outcome": "YES",
+    "side": "BUY",
+    "status": "ready",
+    "shares": "1989.90170000",
+    "expected_spend": "999.99997510",
+    "expected_credit": "0.00000000",
+    "estimated_return": "1989.90170000",
+    "fee": "14.99999962",
+    "worst_price": "0.49971500",
+    "average_price": "0.49499931",
+    "maximum_debit": "1000.00000000",
+    "minimum_credit": null,
+    "limited": true,
+    "available_spend": "999.99997510",
+    "payout_per_share": "1",
+    "trading_fee_bps": 150
+  },
+  "expires_at": "2026-12-02T18:56:57.623911+00:00",
+  "valid": true,
+  "state": "ready",
+  "command_id": "93be79fd-376c-4007-8eda-4d5d5196c515"
+}
+```

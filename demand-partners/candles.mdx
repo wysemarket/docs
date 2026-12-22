@@ -1,0 +1,34 @@
+---
+title: "Price candles"
+description: "GET /v1/markets/{market_id}/candles"
+---
+
+<Info>Key permission needed: **Read markets**</Info>
+
+Open, high, low and close prices for a market, one candle for each time step.
+
+## Path and query
+
+| Name | Where | What it is |
+| --- | --- | --- |
+| `market_id` (required) | path | The market. |
+| `interval` | query | `1m`, `5m`, `15m`, `1h`, `4h`, `6h`, `1d` or `1w`. Default `1h`. |
+| `end_time` | query | Candles up to this time. A date and time with a time zone. |
+| `limit` | query | Candles to return. 1 to 1000. Default 100. |
+
+## Example
+
+```bash Request
+curl -X GET "BASE_URL/v1/markets/mkt_01/candles" \
+  -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG"
+```
+
+```json Answer
+{
+  "markets": [],
+  "interval_type": "1h",
+  "start_time": "2026-12-02T00:00:00Z",
+  "end_time": "2026-12-03T00:00:00Z",
+  "total_markets": 1
+}
+```

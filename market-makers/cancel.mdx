@@ -1,0 +1,40 @@
+---
+title: "Cancel one order"
+description: "POST /v1/mm/markets/{market_id}/orders/{order_id}/cancel"
+---
+
+<Info>Key permission needed: **Cancel orders**</Info>
+
+Takes one of your orders off the book. Nobody can trade against it afterwards.
+
+## Path and query
+
+| Name | Where | What it is |
+| --- | --- | --- |
+| `market_id` (required) | path | The market. |
+| `order_id` (required) | path | The order to cancel. |
+
+## Body
+
+| Field | Type | What it is |
+| --- | --- | --- |
+| `account_id` (required) | string | One of your accounts. |
+| `session_epoch` | integer | The number from your session. |
+
+## Example
+
+```bash Request
+curl -X POST "BASE_URL/v1/mm/markets/mkt_01/orders/ord_91c/cancel" \
+  -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG" \
+  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Content-Type: application/json" \
+  -d '{"account_id":"acct_8f3a21"}'
+```
+
+```json Answer
+{
+  "market_id": "mkt_01",
+  "order_id": "ord_91c",
+  "status": "CANCELLED"
+}
+```

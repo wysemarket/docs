@@ -1,0 +1,42 @@
+---
+title: "Mint or merge complete sets"
+description: "POST /v1/mm/markets/{market_id}/complete-sets/{kind}"
+---
+
+<Info>Key permission needed: **Place orders**</Info>
+
+`mint` turns cash into one share of every outcome. `merge` turns one of every outcome back into cash. It is a way to manage the shares you hold.
+
+## Path and query
+
+| Name | Where | What it is |
+| --- | --- | --- |
+| `market_id` (required) | path | The market. |
+| `kind` (required) | path | `mint` or `merge`. |
+
+## Body
+
+| Field | Type | What it is |
+| --- | --- | --- |
+| `account_id` (required) | string | One of your accounts. |
+| `quantity` (required) | string | How many complete sets. |
+| `session_epoch` | integer | The number from your session. |
+
+## Example
+
+```bash Request
+curl -X POST "BASE_URL/v1/mm/markets/mkt_01/complete-sets/mint" \
+  -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG" \
+  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Content-Type: application/json" \
+  -d '{"account_id":"acct_8f3a21","quantity":"50","session_epoch":3}'
+```
+
+```json Answer
+{
+  "market_id": "mkt_01",
+  "kind": "mint",
+  "quantity": "50",
+  "status": "COMPLETED"
+}
+```
