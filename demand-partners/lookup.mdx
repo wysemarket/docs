@@ -3,24 +3,24 @@ title: "Find a customer by your id"
 description: "GET /v1/accounts"
 ---
 
-<Info>Key permission needed: **Read customers**</Info>
+<Info>Available to: Builders. Key permission needed: **Read customers**</Info>
 
 Finds the account you made for a customer, using your own id. `data` is empty if there is none.
 
 ## Path and query
 
-| Name | Where | What it is |
+| Name | Where | Description |
 | --- | --- | --- |
 | `external_ref` (required) | query | Your own id for the customer. |
 
 ## Example
 
 ```bash Request
-curl -X GET "BASE_URL/v1/accounts" \
+curl -X GET "BASE_URL/v1/accounts?external_ref=user-1001" \
   -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG"
 ```
 
-```json Answer
+```json Response
 {
   "data": [
     {

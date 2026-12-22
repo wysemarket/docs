@@ -1,13 +1,13 @@
 ---
 title: "Funding"
-description: "Topping up your wallet"
+description: "Top up your wallet"
 ---
 
-You top up your organisation wallet in the partner portal. Payment goes through a Paystack checkout.
+You top up your organisation wallet in WysePartners. Payment goes through a Paystack checkout.
 
-- Top-ups and withdrawals show as **transfers**. Amounts are in kobo.
-- Read them with [Transfers](/market-makers/transfers). Read the wallet balance with [Wallet balance](/market-makers/wallet).
-- When a top-up arrives, Wyse sends a `funding.confirmed` [webhook](/partner-api/webhooks).
-- Withdrawals go to the bank account you gave Wyse. They can only start once that bank account is registered.
+- Top-ups and withdrawals show as **transfers**. Amounts are in kobo (100 kobo is 1 naira).
+- Read them with [Transfers](/market-makers/transfers). Read your balance with [Wallet balance](/market-makers/wallet). Builders and Market Makers can use both.
+- When a top-up arrives, WyseMarket sends a `funding.confirmed` [webhook](/partner-api/webhooks).
+- Withdrawals go to the bank account you gave WyseMarket. They can only start once that bank account is registered.
 
-<Note>A demand partner pays for customer buys from this wallet. If it is short, a [quote](/demand-partners/quote) returns HTTP 409.</Note>
+<Note>Builders pay for customer buys from this wallet. If it is short, a [quote](/demand-partners/quote) returns HTTP 409.</Note>

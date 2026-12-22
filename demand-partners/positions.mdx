@@ -3,13 +3,13 @@ title: "Customer positions"
 description: "GET /v1/accounts/{account_id}/positions"
 ---
 
-<Info>Key permission needed: **Read customers**</Info>
+<Info>Available to: Builders. Key permission needed: **Read customers**</Info>
 
 The shares the customer holds. `estimated_return` is what they pay out if the outcome wins, at 1 naira a share. **`cost_basis` and `estimated_value` are not filled in yet** (`0` and `null`). To see what a customer paid, add up their transactions.
 
 ## Path and query
 
-| Name | Where | What it is |
+| Name | Where | Description |
 | --- | --- | --- |
 | `account_id` (required) | path | Your customer's account id from Register a customer. |
 
@@ -20,7 +20,7 @@ curl -X GET "BASE_URL/v1/accounts/acct_8f3a21/positions" \
   -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG"
 ```
 
-```json Answer
+```json Response
 {
   "account_id": "81dcc18e-f394-4d99-b633-67ab16b6e6a5",
   "data": [

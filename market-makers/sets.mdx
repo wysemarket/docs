@@ -3,20 +3,20 @@ title: "Mint or merge complete sets"
 description: "POST /v1/mm/markets/{market_id}/complete-sets/{kind}"
 ---
 
-<Info>Key permission needed: **Place orders**</Info>
+<Info>Available to: Market Makers. Key permission needed: **Place orders**</Info>
 
-`mint` turns cash into one share of every outcome. `merge` turns one of every outcome back into cash. It is a way to manage the shares you hold.
+`mint` turns cash into one share of every outcome. `merge` turns one share of every outcome back into cash. Use them to manage the shares you hold.
 
 ## Path and query
 
-| Name | Where | What it is |
+| Name | Where | Description |
 | --- | --- | --- |
 | `market_id` (required) | path | The market. |
 | `kind` (required) | path | `mint` or `merge`. |
 
 ## Body
 
-| Field | Type | What it is |
+| Field | Type | Description |
 | --- | --- | --- |
 | `account_id` (required) | string | One of your accounts. |
 | `quantity` (required) | string | How many complete sets. |
@@ -27,12 +27,12 @@ description: "POST /v1/mm/markets/{market_id}/complete-sets/{kind}"
 ```bash Request
 curl -X POST "BASE_URL/v1/mm/markets/mkt_01/complete-sets/mint" \
   -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $IDEM" \
   -H "Content-Type: application/json" \
   -d '{"account_id":"acct_8f3a21","quantity":"50","session_epoch":3}'
 ```
 
-```json Answer
+```json Response
 {
   "market_id": "mkt_01",
   "kind": "mint",

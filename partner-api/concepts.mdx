@@ -1,11 +1,11 @@
 ---
 title: "Core concepts"
-description: "The few ideas behind every call"
+description: "Markets, shares, order books and wallets"
 ---
 
 ## Markets and outcomes
 
-A **market** is a question, like "Will Wyse do a giveaway?". Each market has **outcomes**, like `YES` and `NO`. You trade shares of an outcome.
+A **market** is a question, like "Will Wyse do a giveaway?". Each market has **outcomes**, like `YES` and `NO`. You trade shares of an outcome. A share is one unit of an outcome.
 
 A share of the winning outcome pays **1 naira** when the market ends. A share of a losing outcome pays nothing. The price of a share, between 0 and 1, is what people think the chance is.
 
@@ -13,19 +13,21 @@ A share of the winning outcome pays **1 naira** when the market ends. A share of
 
 Each outcome has an **order book**: buy orders (bids) and sell orders (asks) waiting for someone to trade against them. See [Order book](/demand-partners/book).
 
-## Two kinds of partner
+## Builders and Market Makers
 
-| | Demand partner | Market maker |
+| | Builder | Market Maker |
 | --- | --- | --- |
-| You bring | Customers | Orders that rest on the book |
+| You bring | Customers | Orders that wait on the book |
 | You trade by | Getting a quote, then placing a trade | Placing and cancelling limit orders |
 | Who pays for a buy | Your organisation wallet | The trading account's balance |
-| Start here | [Demand quickstart](/demand-partners/quickstart) | [Market maker quickstart](/market-makers/quickstart) |
+| Start here | [Builder quickstart](/demand-partners/quickstart) | [Market Maker quickstart](/market-makers/quickstart) |
+
+A **limit order** is an order to buy or sell at a price you choose.
 
 ## Your organisation wallet
 
-Each partner has a wallet at Wyse. You top it up in the partner portal. See [Funding](/partner-api/funding).
+Each organisation has a wallet at WyseMarket. You top it up in WysePartners, the dashboard where you manage API access. See [Funding](/partner-api/funding).
 
-## Environments
+## API keys
 
-Every call is signed with a key from the partner portal. See [Authentication](/partner-api/authentication).
+You sign every request with a key from WysePartners. See [Authentication](/partner-api/authentication).

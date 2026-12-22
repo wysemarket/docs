@@ -3,16 +3,16 @@ title: "Price history"
 description: "GET /v1/markets/{market_id}/price-history"
 ---
 
-<Info>Key permission needed: **Read markets**</Info>
+<Info>Available to: Builders. Key permission needed: **Read markets**</Info>
 
 How the price of each outcome moved over time. If `has_more` is true, send `latest_cursor` as `cursor` to get the next page.
 
 ## Path and query
 
-| Name | Where | What it is |
+| Name | Where | Description |
 | --- | --- | --- |
 | `market_id` (required) | path | The market. |
-| `cursor` | query | From the last answer's `latest_cursor`. |
+| `cursor` | query | From the last response's `latest_cursor`. |
 | `limit` | query | Points to return. 2 to 1000. Default 100. |
 
 ## Example
@@ -22,7 +22,7 @@ curl -X GET "BASE_URL/v1/markets/mkt_01/price-history" \
   -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG"
 ```
 
-```json Answer
+```json Response
 {
   "market_id": "01a23714-ac8e-7831-8c2b-3dcdc21822b2",
   "points": [],

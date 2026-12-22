@@ -3,13 +3,13 @@ title: "Register a customer"
 description: "POST /v1/accounts"
 ---
 
-<Info>Key permission needed: **Register customers**</Info>
+<Info>Available to: Builders. Key permission needed: **Register customers**</Info>
 
 Creates a trading account for one of your customers. Send your own id for them as `external_ref`. Sending the same `external_ref` again gives you the same account back.
 
 ## Body
 
-| Field | Type | What it is |
+| Field | Type | Description |
 | --- | --- | --- |
 | `external_ref` (required) | string | Your own id for the customer. Up to 200 characters. |
 
@@ -18,12 +18,12 @@ Creates a trading account for one of your customers. Send your own id for them a
 ```bash Request
 curl -X POST "BASE_URL/v1/accounts" \
   -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $IDEM" \
   -H "Content-Type: application/json" \
   -d '{"external_ref":"user-1001"}'
 ```
 
-```json Answer
+```json Response
 {
   "status": "active",
   "account_id": "81dcc18e-f394-4d99-b633-67ab16b6e6a5",

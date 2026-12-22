@@ -4,19 +4,19 @@ description: "Units, signs and how fees work"
 ---
 
 <AccordionGroup>
-  <Accordion title="Two units" defaultOpen>
-    Trade answers (previews, quotes, trades) and balances show **naira**, like `"999.99997510"`. Transactions and transfers show **kobo**, in fields ending `_kobo`. 100 kobo is 1 naira.
+  <Accordion title="Units" defaultOpen>
+    Trade responses (previews, quotes, trades), customer balances and trading account balances show **naira**, like `"999.99997510"`. Transactions, transfers, wallet balances and profit and loss show **kobo**, in fields ending `_kobo`. 100 kobo is 1 naira. Fields ending `_atoms` use atoms: 100,000,000 atoms is 1 naira.
   </Accordion>
   <Accordion title="Minus means out">
     In a customer's transactions, a **minus** amount means money left the account, like a buy (`buy_debit`). A plus means money came in.
   </Accordion>
   <Accordion title="Fees are inside">
-    For demand partners, the fee is part of what a trade costs. It is not added on top. A buy of 1,000 naira costs 1,000 naira in total, and about 15 of that is the fee.
+    For Builders, the fee is part of what a trade costs. It is not added on top. A buy of 1,000 naira costs 1,000 naira in total, and about 15 of that is the fee. `trading_fee_bps` gives the rate in basis points: 150 is 1.5%.
   </Accordion>
   <Accordion title="Small fractions">
-    Amounts can carry many decimal places. Wyse counts in very small units, so a 1,000 naira buy can show as `999.99997510`. Round to the kobo for display.
+    Amounts can carry many decimal places. WyseMarket counts in very small units, so a 1,000 naira buy can show as `999.99997510`. Round to the kobo for display.
   </Accordion>
   <Accordion title="You fund the wallet, not the customer">
-    Demand partners top up their organisation wallet. Wyse pays each customer's buys from it, so a customer's own balance stays at 0.
+    Builders top up their organisation wallet. WyseMarket pays each customer's buys from it, so a customer's own balance stays at 0.
   </Accordion>
 </AccordionGroup>

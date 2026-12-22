@@ -3,19 +3,19 @@ title: "Record an identity check"
 description: "POST /v1/accounts/{account_id}/attestations"
 ---
 
-<Info>Key permission needed: **Register customers**</Info>
+<Info>Available to: Builders. Key permission needed: **Register customers**</Info>
 
-Tell Wyse you have checked who the customer is. **A customer cannot buy until you send a current attestation with `screening` set to `clear`.** Without one, a quote for a BUY is refused with HTTP 403 `current clear attestation required`. `verified_at` must be in the past and `expires_at` in the future. When it runs out, send a new one. Selling is not blocked.
+Tell WyseMarket you have checked who the customer is. **A customer cannot buy until you send a current attestation with `screening` set to `clear`.** Without one, a quote for a BUY is refused with HTTP 403 `current clear attestation required`. `verified_at` must be in the past and `expires_at` in the future. When it expires, send a new one. Selling is not blocked. An attestation that is not currently valid returns HTTP 422.
 
 ## Path and query
 
-| Name | Where | What it is |
+| Name | Where | Description |
 | --- | --- | --- |
 | `account_id` (required) | path | Your customer's account id from Register a customer. |
 
 ## Body
 
-| Field | Type | What it is |
+| Field | Type | Description |
 | --- | --- | --- |
 | `tier` (required) | string | Your own label for the level of check. Up to 40 characters. |
 | `jurisdiction` (required) | string | Two capital letters, like `NG`. |
@@ -29,12 +29,12 @@ Tell Wyse you have checked who the customer is. **A customer cannot buy until yo
 ```bash Request
 curl -X POST "BASE_URL/v1/accounts/acct_8f3a21/attestations" \
   -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $IDEM" \
   -H "Content-Type: application/json" \
   -d '{"tier":"basic","jurisdiction":"NG","verified_at":"2026-01-01T00:00:00Z","expires_at":"2027-01-01T00:00:00Z","screening":"clear","evidence_reference":"kyc-record-1001"}'
 ```
 
-```json Answer
+```json Response
 {
   "tier": "basic",
   "jurisdiction": "NG",

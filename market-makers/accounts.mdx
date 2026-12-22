@@ -3,7 +3,7 @@ title: "List your trading accounts"
 description: "GET /v1/mm/accounts"
 ---
 
-<Info>Key permission needed: **See markets, orders and balances**</Info>
+<Info>Available to: Market Makers. Key permission needed: **See markets, orders and balances**</Info>
 
 Your trading accounts. Use an `account_id` from here in every other call.
 
@@ -14,7 +14,7 @@ curl -X GET "BASE_URL/v1/mm/accounts" \
   -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG"
 ```
 
-```json Answer
+```json Response
 {
   "accounts": [
     { "account_id": "acct_8f3a21", "kind": "trading_account" }

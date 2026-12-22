@@ -3,7 +3,7 @@ title: "Profit and loss"
 description: "GET /v1/mm/pnl"
 ---
 
-<Info>Key permission needed: **See markets, orders and balances**</Info>
+<Info>Available to: Market Makers. Key permission needed: **See markets, orders and balances**</Info>
 
 For each market you have traded: the cash that moved, what the shares you still hold are worth, and the result. It adds up all your trading accounts. Amounts are in kobo (100 kobo is 1 naira). A market that is still open shows the result so far; a market that has paid out is final. If a held share has no price to value it, `held_value_kobo` and `result_kobo` are `null`.
 
@@ -14,7 +14,7 @@ curl -X GET "BASE_URL/v1/mm/pnl" \
   -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG"
 ```
 
-```json Answer
+```json Response
 {
   "markets": [
     {

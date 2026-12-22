@@ -3,19 +3,19 @@ title: "Place an order"
 description: "POST /v1/mm/markets/{market_id}/orders"
 ---
 
-<Info>Key permission needed: **Place orders**</Info>
+<Info>Available to: Market Makers. Key permission needed: **Place orders**</Info>
 
 Post a buy or sell order at a price you choose. It waits on the book until someone trades against it, or you cancel it.
 
 ## Path and query
 
-| Name | Where | What it is |
+| Name | Where | Description |
 | --- | --- | --- |
 | `market_id` (required) | path | The market. |
 
 ## Body
 
-| Field | Type | What it is |
+| Field | Type | Description |
 | --- | --- | --- |
 | `account_id` (required) | string | One of your accounts. |
 | `outcome_id` (required) | string | Which outcome to trade. |
@@ -25,7 +25,7 @@ Post a buy or sell order at a price you choose. It waits on the book until someo
 | `client_order_id` (required) | string | Your own id for this order. Up to 255 characters. |
 | `post_only` | boolean | If true, the order only rests on the book and is refused if it would match straight away. Default false. |
 | `time_in_force` | string | `GTC` stays until cancelled (default). `IOC` fills what it can now and drops the rest. `FOK` fills fully now or not at all. |
-| `session_epoch` | integer | The number from your session. |
+| `session_epoch` | integer | The number from your session. Once you start a session, you must send it, or the order returns `STALE_STATE`. |
 | `min_fill_quantity` | string | Default "0". |
 | `expected_state_version` | integer | Refuse the order if the market state has moved on since you read it. |
 
@@ -34,12 +34,12 @@ Post a buy or sell order at a price you choose. It waits on the book until someo
 ```bash Request
 curl -X POST "BASE_URL/v1/mm/markets/mkt_01/orders" \
   -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $IDEM" \
   -H "Content-Type: application/json" \
   -d '{"account_id":"acct_8f3a21","outcome_id":"yes","side":"BUY","price":"0.55","quantity":"100","post_only":true,"client_order_id":"bot-1-0001","session_epoch":3}'
 ```
 
-```json Answer
+```json Response
 {
   "command_status": "ACCEPTED",
   "market_id": "mkt_01",

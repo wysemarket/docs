@@ -3,13 +3,13 @@ title: "Get a quote again"
 description: "GET /v1/quotes/{quote_id}"
 ---
 
-<Info>Key permission needed: **Read trades**</Info>
+<Info>Available to: Builders. Key permission needed: **Read trades**</Info>
 
 Reads a quote you made. `state` is `ready`, `used` or `expired`.
 
 ## Path and query
 
-| Name | Where | What it is |
+| Name | Where | Description |
 | --- | --- | --- |
 | `quote_id` (required) | path | The quote. |
 
@@ -20,7 +20,7 @@ curl -X GET "BASE_URL/v1/quotes/qte_3b9c" \
   -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG"
 ```
 
-```json Answer
+```json Response
 {
   "quote_id": "93be79fd-376c-4007-8eda-4d5d5196c515",
   "account_id": "81dcc18e-f394-4d99-b633-67ab16b6e6a5",

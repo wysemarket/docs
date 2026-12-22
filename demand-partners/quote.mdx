@@ -3,17 +3,17 @@ title: "Get a quote"
 description: "POST /v1/quotes"
 ---
 
-<Info>Key permission needed: **Place trades**</Info>
+<Info>Available to: Builders. Key permission needed: **Place trades**</Info>
 
-Locks a price for a short time. For a BUY, your organisation wallet must have enough money, or you get HTTP 409. Check `expires_at`, then send the `quote_id` to Place a trade before it runs out.
+Locks a price for a short time. Check `expires_at`, then send the `quote_id` to [Place a trade](/demand-partners/execute) before it runs out.
 
 ## Body
 
-| Field | Type | What it is |
+| Field | Type | Description |
 | --- | --- | --- |
 | `account_id` (required) | string | Your customer's account id. |
 | `market_id` (required) | string | The market. |
-| `outcome` (required) | string | The outcome to trade, like `Yes`. |
+| `outcome` (required) | string | The outcome to trade, like `YES`. Use it exactly as the market returns it. |
 | `side` (required) | string | `BUY` or `SELL`. |
 | `amount_kobo` | string | BUY only. How much to spend, in kobo (100 kobo is 1 naira). Digits in quotes. |
 | `shares` | string | SELL only. How many shares to sell. A decimal in quotes. |
@@ -24,12 +24,12 @@ Locks a price for a short time. For a BUY, your organisation wallet must have en
 ```bash Request
 curl -X POST "BASE_URL/v1/quotes" \
   -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $IDEM" \
   -H "Content-Type: application/json" \
-  -d '{"account_id":"cus_7a1f","market_id":"mkt_01","outcome":"Yes","side":"BUY","amount_kobo":"100000"}'
+  -d '{"account_id":"cus_7a1f","market_id":"mkt_01","outcome":"YES","side":"BUY","amount_kobo":"100000"}'
 ```
 
-```json Answer
+```json Response
 {
   "quote_id": "93be79fd-376c-4007-8eda-4d5d5196c515",
   "account_id": "81dcc18e-f394-4d99-b633-67ab16b6e6a5",
@@ -65,3 +65,10 @@ curl -X POST "BASE_URL/v1/quotes" \
   "command_id": "93be79fd-376c-4007-8eda-4d5d5196c515"
 }
 ```
+
+## Errors
+
+| HTTP | When |
+| --- | --- |
+| 403 | The customer or your organisation cannot make this trade, for example a BUY without a current identity check. |
+| 409 | BUY: your organisation wallet does not have enough money. SELL: the customer does not have enough shares (`INSUFFICIENT_SHARES`). |

@@ -3,13 +3,13 @@ title: "Account balances"
 description: "GET /v1/mm/accounts/{account_id}/balances"
 ---
 
-<Info>Key permission needed: **See markets, orders and balances**</Info>
+<Info>Available to: Market Makers. Key permission needed: **See markets, orders and balances**</Info>
 
-How much cash the account has, how much is held in open orders, and how much you could move out.
+How much cash the account has, how much is held in open orders, and how much you could move out. Amounts are in naira.
 
 ## Path and query
 
-| Name | Where | What it is |
+| Name | Where | Description |
 | --- | --- | --- |
 | `account_id` (required) | path | One of your accounts. |
 
@@ -20,7 +20,7 @@ curl -X GET "BASE_URL/v1/mm/accounts/acct_8f3a21/balances" \
   -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG"
 ```
 
-```json Answer
+```json Response
 {
   "account_id": "acct_8f3a21",
   "cash": "50000.00",

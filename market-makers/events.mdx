@@ -3,13 +3,13 @@ title: "Live updates"
 description: "GET /v1/events"
 ---
 
-<Info>Key permission needed: **Get live updates**</Info>
+<Info>Available to: Builders and Market Makers. Key permission needed: **Get live updates**</Info>
 
 A list of things that happened on your account, oldest first, 100 at a time. Save the `cursor` of the last one and send it as `after` next time to get only what is new.
 
 ## Path and query
 
-| Name | Where | What it is |
+| Name | Where | Description |
 | --- | --- | --- |
 | `after` | query | Only events after this cursor. Default 0. |
 
@@ -20,7 +20,7 @@ curl -X GET "BASE_URL/v1/events" \
   -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG"
 ```
 
-```json Answer
+```json Response
 {
   "data": [
     {

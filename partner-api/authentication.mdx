@@ -3,23 +3,35 @@ title: "Authentication"
 description: "How to sign every request"
 ---
 
-Every call goes to the Wyse API address and carries these headers.
+Sign every request with your API key. A signature proves that the request came from you and was not changed.
+
+In the examples, replace `BASE_URL` with your WyseMarket API address. Copy the address from the **Docs** page in WysePartners, and follow the signing steps on this page.
+
+## Headers
 
 | Header | What to send |
 | --- | --- |
 | X-API-Key | Your key ID, like `pk_f8cb76f7…`. |
-| X-Timestamp | The time now, in seconds since 1970. It must be within 60 seconds of Wyse's clock. |
+| X-Timestamp | The time now, in seconds since 1970. It must be within 60 seconds of WyseMarket's clock. |
 | X-API-Version | Always `v1`. |
 | X-Signature | The signature of the request. See Sign a request. |
-| Idempotency-Key | A new unique value for every POST. Required on sessions, orders, cancels and complete sets. |
+| Idempotency-Key | Send on every POST and PUT. Use a new value for each new action, and the same value when you retry it. Up to 200 characters. |
+
+An **idempotency key** lets WyseMarket recognise a repeated request, so it does not act twice. Do not send an `X-Environment` header: the request is rejected with HTTP 401.
 
 ## Sign a request
 
-Wyse checks that each call really came from you by checking a signature made with your secret.
-
-1. Join these lines with a new line between them: `wyse-partner-hmac-v1`, `v1`, the method in capitals, the path **with its query string**, the key ID, the timestamp, the idempotency key (empty for GET), and the SHA-256 of the body (of an empty body for GET). Market makers add one more line after `v1`: the environment.
-2. Make an HMAC with SHA-256 using your secret. Write the result in lowercase hex.
-3. Put it in `X-Signature` with the other headers.
+1. Join these lines with a new line between them, with no new line at the end:
+   - `wyse-partner-hmac-v1`
+   - `v1`
+   - The method in capitals
+   - The path **with its query string**
+   - The key ID
+   - The timestamp
+   - The idempotency key (empty for GET)
+   - The SHA-256 of the body in lowercase hex (of an empty body for GET)
+2. Make an HMAC-SHA256 of that text using your secret. HMAC is a signature made with a shared secret. Write it in lowercase hex.
+3. Send it in `X-Signature` with the other headers.
 
 ```python Python
 import hashlib, hmac, time, uuid, json, requests
@@ -28,11 +40,11 @@ BASE_URL = "BASE_URL"
 KEY_ID   = "pk_..."            # from API keys
 SECRET   = "..."               # shown once when you created the key
 
-def call(method, target, body=None, post=False):
+def call(method, target, body=None, idem=""):
+    # For POST and PUT, pass idem. Reuse the same value when you retry.
     # target is the path INCLUDING the query string, exactly as sent
     raw = json.dumps(body, separators=(",", ":")).encode() if body is not None else b""
     ts = str(int(time.time()))
-    idem = str(uuid.uuid4()) if post else ""
     canonical = "\n".join([
         "wyse-partner-hmac-v1", "v1", method.upper(), target,
         KEY_ID, ts, idem, hashlib.sha256(raw).hexdigest(),
@@ -45,18 +57,39 @@ def call(method, target, body=None, post=False):
     }
     return requests.request(method, BASE_URL + target, data=raw, headers=headers)
 
-print(call("GET", "/v1/markets").json())
+print(call("GET", "/v1/markets").json())  # Market Makers: "/v1/mm/markets"
+# A POST: call("POST", "/v1/accounts", {"external_ref": "user-1001"}, idem=str(uuid.uuid4()))
 ```
+
+In the curl examples, `$TS` is the timestamp, `$IDEM` is the idempotency key and `$SIG` is the signature. Set `$IDEM` before you sign, because the signature includes it.
 
 <Warning>Keep the secret on your server. If it leaks, revoke the key and make a new one.</Warning>
 
-## What a key is allowed to do
+## Key permissions
+
+### Builders
 
 | Permission | Lets you |
 | --- | --- |
-| Register customers | Register a customer. |
-| Read customers | Find customers, and read their balances, positions transactions and settlements. |
+| Register customers | Register customers, record identity checks, restrict customers and set their limits. |
+| Read customers | Find customers, and read their identity checks, limits, balances, positions, transactions and settlements. |
 | Read markets | List markets, and read the order book, price history and candles. |
 | Read trades | Preview a trade, and read quotes and trades. |
 | Place trades | Get a quote and place a trade. |
 
+### Market Makers
+
+| Permission | Lets you |
+| --- | --- |
+| See markets, orders and balances | Read markets, order books, accounts, orders, trades and profit and loss. |
+| Place orders | Start sessions, place orders, and mint or merge complete sets. |
+| Cancel orders | Cancel orders. |
+
+### Both
+
+| Permission | Lets you |
+| --- | --- |
+| See wallet and transfers | Read your wallet balance and transfers. |
+| Get live updates | Read your account events. |
+
+When Builders create a key, WysePartners calls these **View wallet activity** and **Read events**.

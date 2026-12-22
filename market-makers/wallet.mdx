@@ -3,7 +3,7 @@ title: "Wallet balance"
 description: "GET /v1/treasury/balances"
 ---
 
-<Info>Key permission needed: **See wallet and transfers**</Info>
+<Info>Available to: Builders and Market Makers. Key permission needed: **See wallet and transfers**</Info>
 
 Your main wallet and your pending money, in kobo (100 kobo is 1 naira). `available_kobo` is your wallet balance.
 
@@ -14,7 +14,7 @@ curl -X GET "BASE_URL/v1/treasury/balances" \
   -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG"
 ```
 
-```json Answer
+```json Response
 {
   "currency": "NGN",
   "available_kobo": "5000000",

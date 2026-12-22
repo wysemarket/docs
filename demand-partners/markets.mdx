@@ -3,13 +3,13 @@ title: "List markets"
 description: "GET /v1/markets"
 ---
 
-<Info>Key permission needed: **Read markets**</Info>
+<Info>Available to: Builders. Key permission needed: **Read markets**</Info>
 
-The markets your customers can trade.
+The markets your customers can trade. To get the next page, send `next_cursor` as `page`.
 
 ## Path and query
 
-| Name | Where | What it is |
+| Name | Where | Description |
 | --- | --- | --- |
 | `status` | query | Only markets with this status. |
 | `page` | query | Page number. Starts at 1. |
@@ -22,7 +22,7 @@ curl -X GET "BASE_URL/v1/markets" \
   -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG"
 ```
 
-```json Answer
+```json Response
 {
   "data": [
     {

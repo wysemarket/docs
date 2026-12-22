@@ -3,13 +3,26 @@ title: "Batch market and account snapshots"
 description: "GET /v1/mm/accounts/{account_id}/markets/snapshots"
 ---
 
-<Info>Key permission needed: **See markets, orders and balances**</Info>
+<Info>Available to: Market Makers. Key permission needed: **See markets, orders and balances**</Info>
 
-Prefer this endpoint when polling multiple markets. Each row has the same market, book and account fields as the single-market snapshot. Batch fill cursors require a deployed DNA build that includes DNA #319. With that support, rows with a requested cursor include a `fill_page`. When present, `start_cursor` is the exact cursor DNA used to compute that fill page. Compare it with the cursor you sent for that market. Older DNA builds omit it. Save each market's `next_cursor` and pass it back unchanged for that market. When `has_more` is true, use that cursor to fetch the next page. A malformed or ahead cursor fails the whole request. Both snapshot endpoints share a tenant budget that refills at five markets per second by default. Each market in a batch costs one slot, and a full budget admits a 100-market batch. If an HTTP 429 response includes `Retry-After`, wait that many seconds before retrying the batch.
+Returns snapshots for up to 100 markets in one request. Use it to poll several markets. Each row has the same `market`, `book` and `account` fields as the [single-market snapshot](/market-makers/snapshot).
+
+## Fills
+
+A fill is a trade against one of your orders. Rows where you send a fill cursor include a `fill_page`.
+
+- Save each market's `next_cursor` and pass it back unchanged for that market.
+- When `has_more` is `true`, use that cursor to get the next page.
+- The `fill_page` may include `start_cursor`, the cursor used to build the page. Compare it with the cursor you sent.
+- A malformed cursor, or one ahead of the data, fails the whole request.
+
+## Rate limit
+
+Both snapshot endpoints share one budget for your organisation. By default it refills at five markets per second. Each market in a batch uses one slot, and a full budget allows a 100-market batch. If an HTTP 429 response includes `Retry-After`, wait that many seconds before you retry the batch.
 
 ## Path and query
 
-| Name | Where | What it is |
+| Name | Where | Description |
 | --- | --- | --- |
 | `account_id` (required) | path | One of your accounts. |
 | `market_id` (required) | query | Repeat this parameter for each market. Send 1 to 100 distinct market IDs. |
@@ -24,7 +37,7 @@ curl -X GET "BASE_URL/v1/mm/accounts/acct_8f3a21/markets/snapshots?market_id=mkt
   -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG"
 ```
 
-```json Answer
+```json Response
 {
   "snapshots": [
     {

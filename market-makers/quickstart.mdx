@@ -3,14 +3,14 @@ title: "Quickstart"
 description: "From a new key to your first order, in seven calls"
 ---
 
-Before you start, make an API key in the partner portal. Every call must be [signed](/partner-api/authentication).
+Before you start, create an API key in WysePartners. [Sign](/partner-api/authentication) every request.
 
 <Steps>
   <Step title="List your accounts">
     [`GET /v1/mm/accounts`](/market-makers/accounts). Pick an `account_id`.
   </Step>
   <Step title="Check the cash">
-    [`GET /v1/mm/accounts/{account_id}/balances`](/market-makers/balances). Move money into the account in the portal first if it is empty.
+    [`GET /v1/mm/accounts/{account_id}/balances`](/market-makers/balances). Move money into the account in WysePartners first if it is empty.
   </Step>
   <Step title="Find a market">
     [`GET /v1/mm/markets`](/market-makers/markets). Note its price step and size step.

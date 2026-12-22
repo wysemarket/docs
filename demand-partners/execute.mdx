@@ -3,13 +3,15 @@ title: "Place a trade"
 description: "POST /v1/executions"
 ---
 
-<Info>Key permission needed: **Place trades**</Info>
+<Info>Available to: Builders. Key permission needed: **Place trades**</Info>
 
-Turns a quote into a trade. It answers HTTP 200 with the finished trade, or HTTP 202 while it is still working. If it is still working, read it with Get a trade, or wait for your `execution.completed` webhook. A quote can be used only once. A `reservation_reference` can be used only once too: using it again returns HTTP 409.
+Turns a quote into a trade. It returns HTTP 200 with the finished trade, or HTTP 202 while the trade is still processing. While it is processing, [get the trade](/demand-partners/trade) or wait for your `execution.completed` [webhook](/partner-api/webhooks).
+
+You can use each quote and each `reservation_reference` only once. Using either again returns HTTP 409.
 
 ## Body
 
-| Field | Type | What it is |
+| Field | Type | Description |
 | --- | --- | --- |
 | `quote_id` (required) | string | The quote to trade. |
 | `reservation_reference` (required) | string | Your own unique reference for this trade. Up to 200 characters. |
@@ -19,12 +21,12 @@ Turns a quote into a trade. It answers HTTP 200 with the finished trade, or HTTP
 ```bash Request
 curl -X POST "BASE_URL/v1/executions" \
   -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $IDEM" \
   -H "Content-Type: application/json" \
   -d '{"quote_id":"qte_3b9c","reservation_reference":"order-5001"}'
 ```
 
-```json Answer
+```json Response
 {
   "state": "completed",
   "currency": "NGN",

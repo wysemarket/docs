@@ -3,24 +3,24 @@ title: "Prices now"
 description: "GET /v1/mm/marks"
 ---
 
-<Info>Key permission needed: **See markets, orders and balances**</Info>
+<Info>Available to: Market Makers. Key permission needed: **See markets, orders and balances**</Info>
 
 The price now of each outcome, for up to 50 markets at a time. Use it to compare a trade with today's price. The price is the middle of other traders' best buy and sell prices, leaving out your own orders. It is `null` when there is no price on one side. A market that has paid out is `final` and has no price.
 
 ## Path and query
 
-| Name | Where | What it is |
+| Name | Where | Description |
 | --- | --- | --- |
 | `market_ids` (required) | query | A market id. Repeat it for more markets, up to 50. |
 
 ## Example
 
 ```bash Request
-curl -X GET "BASE_URL/v1/mm/marks" \
+curl -X GET "BASE_URL/v1/mm/marks?market_ids=mkt_01" \
   -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG"
 ```
 
-```json Answer
+```json Response
 {
   "markets": [
     {

@@ -3,16 +3,16 @@ title: "Customer transactions"
 description: "GET /v1/accounts/{account_id}/transactions"
 ---
 
-<Info>Key permission needed: **Read customers**</Info>
+<Info>Available to: Builders. Key permission needed: **Read customers**</Info>
 
-The money movements on the customer's account. Amounts are in **kobo** (100 kobo is 1 naira). A **minus** means money left the account, like a buy. `fee_kobo` is part of the amount, not extra. If there are more, the answer carries a `next_cursor`; send it as `cursor` for the next page.
+The money movements on the customer's account. Amounts are in **kobo** (100 kobo is 1 naira). A **minus** means money left the account, like a buy. `fee_kobo` is part of the amount, not extra. If there are more, the response includes a `next_cursor`; send it as `cursor` for the next page.
 
 ## Path and query
 
-| Name | Where | What it is |
+| Name | Where | Description |
 | --- | --- | --- |
 | `account_id` (required) | path | Your customer's account id from Register a customer. |
-| `cursor` | query | From the last answer's `next_cursor`. |
+| `cursor` | query | From the last response's `next_cursor`. |
 
 ## Example
 
@@ -21,7 +21,7 @@ curl -X GET "BASE_URL/v1/accounts/acct_8f3a21/transactions" \
   -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG"
 ```
 
-```json Answer
+```json Response
 {
   "data": [
     {

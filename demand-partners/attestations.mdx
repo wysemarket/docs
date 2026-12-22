@@ -3,16 +3,16 @@ title: "List identity checks"
 description: "GET /v1/accounts/{account_id}/attestations"
 ---
 
-<Info>Key permission needed: **Read customers**</Info>
+<Info>Available to: Builders. Key permission needed: **Read customers**</Info>
 
 The identity checks you have sent for a customer, oldest first. The last one counts.
 
 ## Path and query
 
-| Name | Where | What it is |
+| Name | Where | Description |
 | --- | --- | --- |
 | `account_id` (required) | path | Your customer's account id from Register a customer. |
-| `after` | query | How many to skip. Use the `next_cursor` from the last answer. |
+| `after` | query | How many to skip. Use the `next_cursor` from the last response. |
 
 ## Example
 
@@ -21,7 +21,7 @@ curl -X GET "BASE_URL/v1/accounts/acct_8f3a21/attestations" \
   -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG"
 ```
 
-```json Answer
+```json Response
 {
   "data": [
     {

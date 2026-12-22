@@ -3,13 +3,13 @@ title: "Price candles"
 description: "GET /v1/markets/{market_id}/candles"
 ---
 
-<Info>Key permission needed: **Read markets**</Info>
+<Info>Available to: Builders. Key permission needed: **Read markets**</Info>
 
 Open, high, low and close prices for a market, one candle for each time step.
 
 ## Path and query
 
-| Name | Where | What it is |
+| Name | Where | Description |
 | --- | --- | --- |
 | `market_id` (required) | path | The market. |
 | `interval` | query | `1m`, `5m`, `15m`, `1h`, `4h`, `6h`, `1d` or `1w`. Default `1h`. |
@@ -23,7 +23,7 @@ curl -X GET "BASE_URL/v1/markets/mkt_01/candles" \
   -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG"
 ```
 
-```json Answer
+```json Response
 {
   "markets": [],
   "interval_type": "1h",

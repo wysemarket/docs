@@ -1,15 +1,15 @@
 ---
 title: "Webhooks"
-description: "Get told when something happens"
+description: "Receive events on your server"
 ---
 
-Wyse can call your server when something happens, instead of you asking again and again. Add a webhook address in the partner portal.
+A webhook is a request that WyseMarket sends to your server when something happens, so you do not have to poll. Add a webhook address in WysePartners.
 
 ## Rules for your address
 
 - It must use **HTTPS on port 443**.
 - It must be a public address.
-- Answer with any **2xx** status to say you got it. Wyse waits 10 seconds and does not follow redirects.
+- Answer with any **2xx** status to say you got it. WyseMarket waits 10 seconds and does not follow redirects.
 
 ## Events
 
@@ -22,13 +22,13 @@ Wyse can call your server when something happens, instead of you asking again an
 | `treasury.balance_low` | Your wallet is running low |
 | `report.ready` | A report you asked for is ready |
 | `account.restricted` | A customer was restricted |
-| `book.snapshot`, `account.snapshot` | Market maker snapshots |
+| `book.snapshot`, `account.snapshot` | Market Maker snapshots |
 
 ## Headers
 
 | Header | What it is |
 | --- | --- |
-| `X-Webhook-Timestamp` | When Wyse sent it, in seconds since 1970 |
+| `X-Webhook-Timestamp` | When WyseMarket sent it, in seconds since 1970 |
 | `X-Webhook-Signature` | `v1=` followed by the signature |
 | `X-Event-ID` | A unique id. Use it to ignore repeats |
 | `X-Event-Type` | The event name, like `funding.confirmed` |
@@ -51,6 +51,6 @@ When you rotate your secret, the header can carry two signatures for 24 hours. A
 
 ## Retries and repeats
 
-- If you do not answer 2xx, Wyse tries again, waiting longer each time (up to 1 hour between tries), for **72 hours**. After that the delivery is given up.
+- If you do not answer 2xx, WyseMarket tries again, waiting longer each time (up to 1 hour between tries), for **72 hours**. After that the delivery is given up.
 - The same event can arrive more than once. Use `X-Event-ID` to ignore repeats.
-- You can ask for a delivery to be sent again from the portal.
+- You can ask for a delivery to be sent again from WysePartners.

@@ -11,3 +11,8 @@ html {
   font-size: 0.8rem;
   line-height: 1.35rem;
 }
+
+/* Widen the Home page. Mintlify's "center" mode is narrow by default. */
+.is-center ~ [class*="max-w-3xl"] {
+  max-width: 72rem !important;
+}

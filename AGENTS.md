@@ -18,8 +18,11 @@
 
 ## Terminology
 
-{/* Add product-specific terms and preferred usage */}
-{/* Example: Use "workspace" not "project", "member" not "user" */}
+Follow `.claude/skills/wyse-docs/SKILL.md` before writing or reviewing any page.
+
+- Use **WyseMarket API**, not "Partner API"
+- Use **Builders**, not "Demand Partners"
+- Keep existing endpoints and technical identifiers unless engineering approves a change
 
 ## Style preferences
 

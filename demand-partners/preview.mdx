@@ -3,17 +3,19 @@ title: "Preview a trade"
 description: "POST /v1/previews"
 ---
 
-<Info>Key permission needed: **Read trades**</Info>
+<Info>Available to: Builders. Key permission needed: **Read trades**</Info>
 
-Shows what a trade would cost and give, without holding any money. Use it to show your customer the price before you ask for a quote.
+Shows what a trade would cost and give, without holding any money. Use it to show your customer the price before you [get a quote](/demand-partners/quote).
+
+A request returns HTTP 403 if the customer or your organisation cannot make this trade, for example a BUY without a current identity check.
 
 ## Body
 
-| Field | Type | What it is |
+| Field | Type | Description |
 | --- | --- | --- |
 | `account_id` (required) | string | Your customer's account id. |
 | `market_id` (required) | string | The market. |
-| `outcome` (required) | string | The outcome to trade, like `Yes`. |
+| `outcome` (required) | string | The outcome to trade, like `YES`. Use it exactly as the market returns it. |
 | `side` (required) | string | `BUY` or `SELL`. |
 | `amount_kobo` | string | BUY only. How much to spend, in kobo (100 kobo is 1 naira). Digits in quotes. |
 | `shares` | string | SELL only. How many shares to sell. A decimal in quotes. |
@@ -24,12 +26,12 @@ Shows what a trade would cost and give, without holding any money. Use it to sho
 ```bash Request
 curl -X POST "BASE_URL/v1/previews" \
   -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $IDEM" \
   -H "Content-Type: application/json" \
-  -d '{"account_id":"cus_7a1f","market_id":"mkt_01","outcome":"Yes","side":"BUY","amount_kobo":"100000"}'
+  -d '{"account_id":"cus_7a1f","market_id":"mkt_01","outcome":"YES","side":"BUY","amount_kobo":"100000"}'
 ```
 
-```json Answer
+```json Response
 {
   "market_id": "01a23714-ac8e-7831-8c2b-3dcdc21822b2",
   "account_id": "81dcc18e-f394-4d99-b633-67ab16b6e6a5",

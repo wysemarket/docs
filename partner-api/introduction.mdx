@@ -1,19 +1,19 @@
 ---
-title: "Partner API"
-description: "Trade on Wyse from your own software"
+title: "WyseMarket API"
+description: "Connect your application to WyseMarket"
 ---
 
-The Wyse partner API has two sides.
+The WyseMarket API lets your software trade on WyseMarket, a prediction market. There are two ways to use it.
 
 <CardGroup cols={2}>
-  <Card title="Demand partners" icon="users" href="/demand-partners/overview">
+  <Card title="Builders" icon="users" href="/demand-partners/overview">
     Your app brings customers. You register them, get quotes and place trades for them.
   </Card>
-  <Card title="Market makers" icon="chart-line" href="/market-makers/overview">
-    Your bot posts buy and sell orders that rest on the book.
+  <Card title="Market Makers" icon="chart-line" href="/market-makers/overview">
+    Your bot posts buy and sell orders on the order book.
   </Card>
 </CardGroup>
 
-These are two separate kinds of partner. Wyse treats them differently: they get different keys, different permissions and different calls. They share the same signing, errors, webhooks and wallet.
+Each has its own keys, permissions and endpoints. Both share the same [request signing](/partner-api/authentication), [errors](/partner-api/errors), [webhooks](/partner-api/webhooks) and [wallet](/partner-api/funding).
 
-Both use the same [signing](/partner-api/authentication) and the same [error format](/partner-api/errors).
+Any developer can read the documentation for both. Production permissions depend on programme approval.

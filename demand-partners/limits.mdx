@@ -3,13 +3,13 @@ title: "Customer trading limit"
 description: "GET /v1/accounts/{account_id}/limits"
 ---
 
-<Info>Key permission needed: **Read customers**</Info>
+<Info>Available to: Builders. Key permission needed: **Read customers**</Info>
 
-How much the customer can still put at risk, and which limit applies.
+How much the customer can still put at risk, and which limit applies. Fields ending `_atoms` are in atoms, the smallest money unit: 100,000,000 atoms is 1 naira.
 
 ## Path and query
 
-| Name | Where | What it is |
+| Name | Where | Description |
 | --- | --- | --- |
 | `account_id` (required) | path | Your customer's account id from Register a customer. |
 
@@ -20,7 +20,7 @@ curl -X GET "BASE_URL/v1/accounts/acct_8f3a21/limits" \
   -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG"
 ```
 
-```json Answer
+```json Response
 {
   "account_id": "cus_7a1f",
   "currency": "NGN",

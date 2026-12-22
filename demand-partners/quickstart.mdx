@@ -3,7 +3,7 @@ title: "Quickstart"
 description: "From a new key to your first trade, in eight calls"
 ---
 
-Before you start, make an API key in the partner portal and top up your organisation wallet. Every call must be [signed](/partner-api/authentication).
+Before you start, create an API key in WysePartners and top up your organisation wallet. [Sign](/partner-api/authentication) every request.
 
 <Steps>
   <Step title="Register a customer">
@@ -19,7 +19,7 @@ Before you start, make an API key in the partner portal and top up your organisa
     [`POST /v1/previews`](/demand-partners/preview) to show your customer what they would get.
   </Step>
   <Step title="Get a quote">
-    [`POST /v1/quotes`](/demand-partners/quote). Your organisation wallet pays for a BUY, so top it up first. The price is held for a short time.
+    [`POST /v1/quotes`](/demand-partners/quote). Your organisation wallet pays for a BUY. The quote holds the price for a short time.
   </Step>
   <Step title="Place the trade">
     [`POST /v1/executions`](/demand-partners/execute) with the `quote_id` and your own `reservation_reference`. Do it before the quote expires.

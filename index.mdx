@@ -1,48 +1,48 @@
 ---
-title: "Wyse for builders"
-description: "Build on Wyse prediction markets with the partner API"
-mode: "wide"
+title: "WyseMarket API"
+description: "Connect your application to WyseMarket prediction markets"
+mode: "center"
 ---
 
-Wyse is a prediction market. People buy and sell shares in the outcome of real questions, and a share of the winning outcome pays 1 naira. The partner API lets your software take part.
+WyseMarket is a prediction market. People buy and sell shares in the outcome of real questions, and a share of the winning outcome pays 1 naira. The WyseMarket API lets your software take part.
 
 <CardGroup cols={2}>
-  <Card title="Demand partner" icon="users" href="/demand-partners/overview">
-    You have customers. Let them trade on Wyse from your own app.
+  <Card title="Builders" icon="users" href="/demand-partners/overview">
+    You have customers. Let them trade on WyseMarket from your own app.
   </Card>
-  <Card title="Market maker" icon="chart-line" href="/market-makers/overview">
-    Make money from buying and selling on Wyse markets, using your own bot.
+  <Card title="Market Makers" icon="chart-line" href="/market-makers/overview">
+    Provide liquidity on WyseMarket with your own trading system.
   </Card>
 </CardGroup>
 
 ## How it works
 
 <Tabs>
-  <Tab title="Demand partner">
-    You bring the customers. Wyse does the trading.
+  <Tab title="Builders">
+    You bring the customers. WyseMarket matches the trades.
 
 ```mermaid
 flowchart LR
-  A[Your app] -->|1. register + identity check| W[Wyse]
+  A[Your app] -->|1. register + identity check| W[WyseMarket]
   A -->|2. get a quote| W
   A -->|3. place the trade| W
   W -->|4. webhook: trade done| A
 ```
 
     <Steps>
-      <Step title="Register a customer">Send your own id for them.</Step>
+      <Step title="Register a customer">Send your own ID for them.</Step>
       <Step title="Record the identity check">A customer cannot buy without one.</Step>
-      <Step title="Quote, then trade">Lock a price, then place the trade before it runs out.</Step>
+      <Step title="Quote, then trade">Lock a price, then place the trade before the quote expires.</Step>
     </Steps>
 
-    <Card title="Start the demand quickstart" icon="rocket" href="/demand-partners/quickstart" horizontal>Your first trade, in eight calls.</Card>
+    <Card title="Start the Builder quickstart" icon="rocket" href="/demand-partners/quickstart" horizontal>Your first trade, in eight calls.</Card>
   </Tab>
-  <Tab title="Market maker">
+  <Tab title="Market Makers">
     You bring the orders. Other people trade against them.
 
 ```mermaid
 flowchart LR
-  B[Your bot] -->|1. start a session| W[Wyse]
+  B[Your bot] -->|1. start a session| W[WyseMarket]
   B -->|2. place limit orders| W
   W -->|3. trades fill your orders| B
   B -->|4. cancel when prices move| W
@@ -54,7 +54,7 @@ flowchart LR
       <Step title="Watch your fills">Read your orders, trades and profit and loss.</Step>
     </Steps>
 
-    <Card title="Start the market maker quickstart" icon="rocket" href="/market-makers/quickstart" horizontal>Your first order, in seven calls.</Card>
+    <Card title="Start the Market Maker quickstart" icon="rocket" href="/market-makers/quickstart" horizontal>Your first order, in seven calls.</Card>
   </Tab>
 </Tabs>
 
@@ -71,7 +71,7 @@ flowchart LR
     Naira, kobo and how fees work.
   </Card>
   <Card title="Webhooks" icon="bell" href="/partner-api/webhooks">
-    Get told when a trade or top-up happens.
+    Receive an event when a trade or top-up happens.
   </Card>
   <Card title="Funding" icon="wallet" href="/partner-api/funding">
     Top up your wallet.
@@ -81,8 +81,8 @@ flowchart LR
   </Card>
 </CardGroup>
 
-## Need help?
+## Get access
 
 <Info>
-  Already a partner? Sign in to the partner portal to make keys, add webhooks and top up your wallet. Not a partner yet? [Apply in the portal](https://affiliate.wysemarket.com/login).
+  Sign in to WysePartners to create keys, add webhooks and top up your wallet. No access yet? [Apply in WysePartners](https://affiliate.wysemarket.com/login).
 </Info>

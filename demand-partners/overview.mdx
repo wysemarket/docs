@@ -1,27 +1,29 @@
 ---
-title: "Who is a demand partner"
-description: "Companies that bring customers to Wyse markets"
+title: "Builder overview"
+description: "Let your customers trade on WyseMarket from your own app"
 ---
 
-A **demand partner** is a company with its own app and its own customers. It lets those customers trade on Wyse markets, for example a wallet, an exchange or a fintech app.
+**Builders** are businesses that integrate WyseMarket into their own products, such as a wallet, an exchange or a fintech app. Your customers trade from your app.
 
 ## What you do
 
-- **Bring the customers.** You register each customer with Wyse and keep your own id for them.
-- **Check who they are.** You do the identity check. You tell Wyse about it with an [identity check](/demand-partners/attest). A customer cannot buy without a current, clear one.
-- **Trade for them.** You get a [quote](/demand-partners/quote) and then place the [trade](/demand-partners/execute). You never post orders on the book yourself.
-- **Pay from your wallet.** Buys are paid from your organisation wallet. Your customers do not hold money at Wyse.
+- **Register customers.** You register each customer with WyseMarket and keep your own ID for them.
+- **Check their identity.** You do the check, then send WyseMarket an [identity check](/demand-partners/attest). A customer cannot buy without a current, clear one.
+- **Trade for them.** You [get a quote](/demand-partners/quote), then [place the trade](/demand-partners/execute). You do not post orders on the order book.
+- **Pay from your wallet.** Buys are paid from your organisation wallet. Your customers do not hold money at WyseMarket.
 
-## What Wyse does
+## What WyseMarket does
 
-- Keeps a trading account for each customer, and their positions.
-- Matches the trade and pays customers when a market ends.
-- Takes the trading fee, which is part of the price. See [Money and fees](/partner-api/money-and-fees).
+- Keeps a trading account and positions for each customer.
+- Matches trades and pays customers when a market ends.
+- Charges a trading fee, which is part of the price. See [Money and fees](/partner-api/money-and-fees).
 
-## What you can use
+## What your keys can do
 
-Your keys can read markets and customers, and place trades. They cannot place or cancel market maker orders. Those are for [market makers](/market-makers/overview).
+Your keys can read markets and customers, place trades and read your wallet. They cannot place or cancel [Market Maker](/market-makers/overview) orders.
 
-<Card title="Ready to start?" icon="rocket" href="/demand-partners/quickstart">
+Any developer can read these docs. Production permissions depend on programme approval.
+
+<Card title="Start the Builder quickstart" icon="rocket" href="/demand-partners/quickstart">
   Your first trade, in eight calls.
 </Card>

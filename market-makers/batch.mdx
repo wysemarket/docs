@@ -3,19 +3,19 @@ title: "Cancel several orders"
 description: "POST /v1/mm/markets/{market_id}/orders/cancel-batch"
 ---
 
-<Info>Key permission needed: **Cancel orders**</Info>
+<Info>Available to: Market Makers. Key permission needed: **Cancel orders**</Info>
 
-Cancels up to 200 orders in one call. The answer lists what happened to each.
+Cancels up to 200 orders in one call. The response lists what happened to each.
 
 ## Path and query
 
-| Name | Where | What it is |
+| Name | Where | Description |
 | --- | --- | --- |
 | `market_id` (required) | path | The market. |
 
 ## Body
 
-| Field | Type | What it is |
+| Field | Type | Description |
 | --- | --- | --- |
 | `account_id` (required) | string | One of your accounts. |
 | `order_ids` (required) | list | 1 to 200 order ids. |
@@ -26,12 +26,12 @@ Cancels up to 200 orders in one call. The answer lists what happened to each.
 ```bash Request
 curl -X POST "BASE_URL/v1/mm/markets/mkt_01/orders/cancel-batch" \
   -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $IDEM" \
   -H "Content-Type: application/json" \
   -d '{"account_id":"acct_8f3a21","order_ids":["ord_91c","ord_91d"]}'
 ```
 
-```json Answer
+```json Response
 {
   "market_id": "mkt_01",
   "account_id": "acct_8f3a21",

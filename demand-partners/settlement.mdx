@@ -3,13 +3,13 @@ title: "Get a settlement"
 description: "GET /v1/settlements/{settlement_id}"
 ---
 
-<Info>Key permission needed: **Read customers**</Info>
+<Info>Available to: Builders. Key permission needed: **Read customers**</Info>
 
 One settlement, by its id. `GET /v1/payouts/{payout_id}` gives the same answer.
 
 ## Path and query
 
-| Name | Where | What it is |
+| Name | Where | Description |
 | --- | --- | --- |
 | `settlement_id` (required) | path | The settlement. |
 
@@ -20,7 +20,7 @@ curl -X GET "BASE_URL/v1/settlements/pay_8a1c" \
   -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG"
 ```
 
-```json Answer
+```json Response
 {
   "account_id": "81dcc18e-f394-4d99-b633-67ab16b6e6a5",
   "payable_id": "pay_8a1c",

@@ -3,16 +3,16 @@ title: "Transfers"
 description: "GET /v1/treasury/transfers"
 ---
 
-<Info>Key permission needed: **See wallet and transfers**</Info>
+<Info>Available to: Builders and Market Makers. Key permission needed: **See wallet and transfers**</Info>
 
-Your top-ups, withdrawals and moves between the wallet and trading accounts. Amounts are in kobo. If there are more than 100, the answer carries a `next_cursor`; send it as `cursor` to get the next page.
+Your top-ups, withdrawals and moves between the wallet and trading accounts. Amounts are in kobo. If there are more than 100, the response includes a `next_cursor`; send it as `cursor` to get the next page.
 
 ## Path and query
 
-| Name | Where | What it is |
+| Name | Where | Description |
 | --- | --- | --- |
 | `kind` | query | Only this kind: `funding`, `withdrawal`, `move_in` or `move_out`. |
-| `cursor` | query | From the last answer's `next_cursor`. |
+| `cursor` | query | From the last response's `next_cursor`. |
 
 ## Example
 
@@ -21,7 +21,7 @@ curl -X GET "BASE_URL/v1/treasury/transfers" \
   -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG"
 ```
 
-```json Answer
+```json Response
 {
   "data": [
     {

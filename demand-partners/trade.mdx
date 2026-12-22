@@ -3,13 +3,13 @@ title: "Get a trade"
 description: "GET /v1/executions/{execution_id}"
 ---
 
-<Info>Key permission needed: **Read trades**</Info>
+<Info>Available to: Builders. Key permission needed: **Read trades**</Info>
 
 The state of a trade you placed.
 
 ## Path and query
 
-| Name | Where | What it is |
+| Name | Where | Description |
 | --- | --- | --- |
 | `execution_id` (required) | path | The trade. |
 
@@ -20,7 +20,7 @@ curl -X GET "BASE_URL/v1/executions/exe_55d1" \
   -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG"
 ```
 
-```json Answer
+```json Response
 {
   "state": "completed",
   "currency": "NGN",

@@ -3,34 +3,41 @@ title: "Start a session"
 description: "POST /v1/mm/markets/{market_id}/sessions"
 ---
 
-<Info>Key permission needed: **Place orders**</Info>
+<Info>Available to: Market Makers. Key permission needed: **Place orders**</Info>
 
-Before you place orders in a market, start a session for the account. You get a `session_epoch`. Send it with your orders. If you start a newer session, orders that carry the old number are refused. This stops an old copy of your software from trading by mistake. Once Wyse stores a higher fence, a request with a lower fence returns HTTP 409 with `STALE_COORDINATOR` and `retryable: false`, even when replaying a previously successful request. Reuse the original body and `Idempotency-Key` on retries while you still hold the lease.
+Start a trading session before you place orders in a market. The response includes a `session_epoch`, a number you send with your orders. When you start a newer session, WyseMarket refuses orders that carry the old number. This stops an old copy of your bot from trading by mistake.
+
+## Run more than one process
+
+If several processes can trade the same account and market, send `coordinator_fence`. It is a number that you increase each time a different process takes ownership.
+
+- Once WyseMarket stores a higher number, a request with a lower one returns HTTP 409 `STALE_COORDINATOR` with `retryable: false`. This applies even when you repeat a request that succeeded before.
+- While your process still owns the account and market, retry with the same body and `Idempotency-Key`.
 
 ## Path and query
 
-| Name | Where | What it is |
+| Name | Where | Description |
 | --- | --- | --- |
 | `market_id` (required) | path | The market. |
 
 ## Body
 
-| Field | Type | What it is |
+| Field | Type | Description |
 | --- | --- | --- |
 | `account_id` (required) | string | One of your accounts. |
-| `coordinator_fence` | integer | 0 to 9223372036854775807. When coordinating maker processes, use a monotonically increasing ownership generation per trading account and market. Send it every time you acquire a session. |
+| `coordinator_fence` | integer | 0 to 9223372036854775807. A number that only goes up, one per trading account and market. See Run more than one process. Send it every time you start a session. |
 
 ## Example
 
 ```bash Request
 curl -X POST "BASE_URL/v1/mm/markets/mkt_01/sessions" \
   -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $IDEM" \
   -H "Content-Type: application/json" \
   -d '{"account_id":"acct_8f3a21"}'
 ```
 
-```json Answer
+```json Response
 {
   "market_id": "mkt_01",
   "account_id": "acct_8f3a21",

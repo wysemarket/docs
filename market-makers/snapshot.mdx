@@ -3,13 +3,23 @@ title: "Market and account snapshot"
 description: "GET /v1/mm/accounts/{account_id}/markets/{market_id}/snapshot"
 ---
 
-<Info>Key permission needed: **See markets, orders and balances**</Info>
+<Info>Available to: Market Makers. Key permission needed: **See markets, orders and balances**</Info>
 
-Read market details, the order book and your account state together. Prefer the batch endpoint when polling multiple markets. Set `fill_cursor` to include a `fill_page` with `fills`, `next_cursor` and `has_more`. When present, `start_cursor` is the exact cursor DNA used to compute that fill page. Compare it with the cursor you sent for that market. Older DNA builds omit it. If an HTTP 429 response includes `Retry-After`, wait that many seconds before polling again.
+Returns market details, the order book and your account state together. To poll several markets, use [batch snapshots](/market-makers/snapshots).
+
+## Fills
+
+A fill is a trade against one of your orders. Set `fill_cursor` to include a `fill_page` with `fills`, `next_cursor` and `has_more`.
+
+The `fill_page` may include `start_cursor`, the cursor used to build the page. Compare it with the cursor you sent.
+
+## Rate limit
+
+If an HTTP 429 response includes `Retry-After`, wait that many seconds before you poll again.
 
 ## Path and query
 
-| Name | Where | What it is |
+| Name | Where | Description |
 | --- | --- | --- |
 | `account_id` (required) | path | One of your accounts. |
 | `market_id` (required) | path | The market. |
@@ -24,7 +34,7 @@ curl -X GET "BASE_URL/v1/mm/accounts/acct_8f3a21/markets/mkt_01/snapshot" \
   -H "X-API-Key: $KEY_ID" -H "X-Timestamp: $TS" -H "X-API-Version: v1" -H "X-Signature: $SIG"
 ```
 
-```json Answer
+```json Response
 {
   "market": { "market_id": "mkt_01", "status": "OPEN", "outcome_ids": ["yes", "no"] },
   "book": { "market_id": "mkt_01", "sequence": 1042, "state_version": 77, "outcomes": [] },
