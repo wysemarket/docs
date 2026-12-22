@@ -1,8 +1,97 @@
 ---
-title: "Wyse documentation"
-description: "Docs for people building on Wyse"
+title: "Wyse for builders"
+description: "Build on Wyse prediction markets with the partner API"
+mode: "wide"
 ---
 
-<Card title="Partner API" icon="code" href="/partner-api/introduction">
-  For demand partners and market makers who trade on Wyse from their own software.
-</Card>
+Wyse is a prediction market. People buy and sell shares in the outcome of real questions, and a share of the winning outcome pays 1 naira. The partner API lets your software take part.
+
+<CardGroup cols={2}>
+  <Card title="I have customers" icon="users" href="/demand-partners/overview">
+    **Demand partners.** Let your customers trade on Wyse markets from your own app.
+  </Card>
+  <Card title="I run a trading bot" icon="chart-line" href="/market-makers/overview">
+    **Market makers.** Keep buy and sell orders on the book and give markets their prices.
+  </Card>
+</CardGroup>
+
+## How it works
+
+<Tabs>
+  <Tab title="Demand partner">
+    You bring the customers. Wyse does the trading.
+
+```mermaid
+flowchart LR
+  A[Your app] -->|1. register + identity check| W[Wyse]
+  A -->|2. get a quote| W
+  A -->|3. place the trade| W
+  W -->|4. webhook: trade done| A
+```
+
+    <Steps>
+      <Step title="Register a customer">Send your own id for them.</Step>
+      <Step title="Record the identity check">A customer cannot buy without one.</Step>
+      <Step title="Quote, then trade">Lock a price, then place the trade before it runs out.</Step>
+    </Steps>
+
+    <Card title="Start the demand quickstart" icon="rocket" href="/demand-partners/quickstart" horizontal>Your first trade, in eight calls.</Card>
+  </Tab>
+  <Tab title="Market maker">
+    You bring the orders. Other people trade against them.
+
+```mermaid
+flowchart LR
+  B[Your bot] -->|1. start a session| W[Wyse]
+  B -->|2. place limit orders| W
+  W -->|3. trades fill your orders| B
+  B -->|4. cancel when prices move| W
+```
+
+    <Steps>
+      <Step title="Start a session">It stops an old copy of your bot from trading.</Step>
+      <Step title="Place and cancel orders">Post prices you choose, and take them down when you want.</Step>
+      <Step title="Watch your fills">Read your orders, trades and profit and loss.</Step>
+    </Steps>
+
+    <Card title="Start the market maker quickstart" icon="rocket" href="/market-makers/quickstart" horizontal>Your first order, in seven calls.</Card>
+  </Tab>
+</Tabs>
+
+## The basics
+
+<CardGroup cols={3}>
+  <Card title="Core concepts" icon="lightbulb" href="/partner-api/concepts">
+    Markets, outcomes and the order book.
+  </Card>
+  <Card title="Authentication" icon="key" href="/partner-api/authentication">
+    Sign every request with your key.
+  </Card>
+  <Card title="Money and fees" icon="coins" href="/partner-api/money-and-fees">
+    Naira, kobo and how fees work.
+  </Card>
+  <Card title="Webhooks" icon="bell" href="/partner-api/webhooks">
+    Get told when a trade or top-up happens.
+  </Card>
+  <Card title="Funding" icon="wallet" href="/partner-api/funding">
+    Top up your wallet.
+  </Card>
+  <Card title="Errors and retries" icon="triangle-exclamation" href="/partner-api/errors">
+    What each error means, and when to retry.
+  </Card>
+</CardGroup>
+
+## Popular calls
+
+<Columns cols={2}>
+  <Card title="Get a quote" icon="tag" href="/demand-partners/quote">`POST /v1/quotes`</Card>
+  <Card title="Place a trade" icon="bolt" href="/demand-partners/execute">`POST /v1/executions`</Card>
+  <Card title="Place an order" icon="list" href="/market-makers/order">`POST /v1/mm/markets/{market_id}/orders`</Card>
+  <Card title="Cancel all orders" icon="octagon-xmark" href="/market-makers/all">The emergency stop</Card>
+</Columns>
+
+## Need help?
+
+<Info>
+  Already a partner? Sign in to the partner portal to make keys, add webhooks and top up your wallet. Not a partner yet? Apply in the portal.
+</Info>

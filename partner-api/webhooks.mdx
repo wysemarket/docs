@@ -1,0 +1,56 @@
+---
+title: "Webhooks"
+description: "Get told when something happens"
+---
+
+Wyse can call your server when something happens, instead of you asking again and again. Add a webhook address in the partner portal.
+
+## Rules for your address
+
+- It must use **HTTPS on port 443**.
+- It must be a public address.
+- Answer with any **2xx** status to say you got it. Wyse waits 10 seconds and does not follow redirects.
+
+## Events
+
+| Event | When |
+| --- | --- |
+| `market.updated`, `market.closed`, `market.resolved`, `market.voided` | A market changes |
+| `execution.completed`, `execution.partially_completed`, `execution.rejected` | A trade finishes |
+| `settlement.available`, `payout.updated` | A customer is paid after a market ends |
+| `funding.confirmed` | A top-up arrived |
+| `treasury.balance_low` | Your wallet is running low |
+| `report.ready` | A report you asked for is ready |
+| `account.restricted` | A customer was restricted |
+| `book.snapshot`, `account.snapshot` | Market maker snapshots |
+
+## Headers
+
+| Header | What it is |
+| --- | --- |
+| `X-Webhook-Timestamp` | When Wyse sent it, in seconds since 1970 |
+| `X-Webhook-Signature` | `v1=` followed by the signature |
+| `X-Event-ID` | A unique id. Use it to ignore repeats |
+| `X-Event-Type` | The event name, like `funding.confirmed` |
+
+## Check the signature
+
+The signature is an HMAC with SHA-256, using your signing secret on the timestamp, a dot, and the raw body. Write it in lowercase hex.
+
+```python Python
+import hashlib, hmac
+
+def valid(secret, timestamp, raw_body, header):
+    expected = hmac.new(secret.encode(), timestamp.encode() + b"." + raw_body, hashlib.sha256).hexdigest()
+    return any(hmac.compare_digest(expected, part.removeprefix("v1=")) for part in header.split(","))
+```
+
+When you rotate your secret, the header can carry two signatures for 24 hours. Accept either.
+
+<Warning>Use the raw body exactly as received. Also reject old timestamps, for example more than 5 minutes old.</Warning>
+
+## Retries and repeats
+
+- If you do not answer 2xx, Wyse tries again, waiting longer each time (up to 1 hour between tries), for **72 hours**. After that the delivery is given up.
+- The same event can arrive more than once. Use `X-Event-ID` to ignore repeats.
+- You can ask for a delivery to be sent again from the portal.

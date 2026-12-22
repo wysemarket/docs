@@ -1,0 +1,30 @@
+---
+title: "Quickstart"
+description: "From a new key to your first order, in seven calls"
+---
+
+Before you start, make an API key in the partner portal. Every call must be [signed](/partner-api/authentication).
+
+<Steps>
+  <Step title="List your accounts">
+    [`GET /v1/mm/accounts`](/market-makers/accounts). Pick an `account_id`.
+  </Step>
+  <Step title="Check the cash">
+    [`GET /v1/mm/accounts/{account_id}/balances`](/market-makers/balances). Move money into the account in the portal first if it is empty.
+  </Step>
+  <Step title="Find a market">
+    [`GET /v1/mm/markets`](/market-makers/markets). Note its price step and size step.
+  </Step>
+  <Step title="Read the order book">
+    [`GET /v1/mm/markets/{market_id}/book`](/market-makers/book). See what is already waiting.
+  </Step>
+  <Step title="Start a session">
+    [`POST /v1/mm/markets/{market_id}/sessions`](/market-makers/session). Keep the `session_epoch`.
+  </Step>
+  <Step title="Place an order">
+    [`POST /v1/mm/markets/{market_id}/orders`](/market-makers/order) with your own `client_order_id` and the `session_epoch`.
+  </Step>
+  <Step title="Watch and cancel">
+    [`GET .../orders`](/market-makers/orders) and [`GET .../trades`](/market-makers/trades) show what happened. Cancel with [`POST .../cancel`](/market-makers/cancel) when prices move.
+  </Step>
+</Steps>

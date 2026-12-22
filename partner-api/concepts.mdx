@@ -1,0 +1,31 @@
+---
+title: "Core concepts"
+description: "The few ideas behind every call"
+---
+
+## Markets and outcomes
+
+A **market** is a question, like "Will Wyse do a giveaway?". Each market has **outcomes**, like `YES` and `NO`. You trade shares of an outcome.
+
+A share of the winning outcome pays **1 naira** when the market ends. A share of a losing outcome pays nothing. The price of a share, between 0 and 1, is what people think the chance is.
+
+## The order book
+
+Each outcome has an **order book**: buy orders (bids) and sell orders (asks) waiting for someone to trade against them. See [Order book](/demand-partners/book).
+
+## Two kinds of partner
+
+| | Demand partner | Market maker |
+| --- | --- | --- |
+| You bring | Customers | Orders that rest on the book |
+| You trade by | Getting a quote, then placing a trade | Placing and cancelling limit orders |
+| Who pays for a buy | Your organisation wallet | The trading account's balance |
+| Start here | [Demand quickstart](/demand-partners/quickstart) | [Market maker quickstart](/market-makers/quickstart) |
+
+## Your organisation wallet
+
+Each partner has a wallet at Wyse. You top it up in the partner portal. See [Funding](/partner-api/funding).
+
+## Environments
+
+Every call is signed with a key from the partner portal. See [Authentication](/partner-api/authentication).

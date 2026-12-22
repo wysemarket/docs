@@ -6,12 +6,14 @@ description: "Trade on Wyse from your own software"
 The Wyse partner API has two sides.
 
 <CardGroup cols={2}>
-  <Card title="Demand partners" icon="users" href="/demand-partners/register">
+  <Card title="Demand partners" icon="users" href="/demand-partners/overview">
     Your app brings customers. You register them, get quotes and place trades for them.
   </Card>
-  <Card title="Market makers" icon="chart-line" href="/market-makers/accounts">
+  <Card title="Market makers" icon="chart-line" href="/market-makers/overview">
     Your bot posts buy and sell orders that rest on the book.
   </Card>
 </CardGroup>
+
+These are two separate kinds of partner. Wyse treats them differently: they get different keys, different permissions and different calls. They share the same signing, errors, webhooks and wallet.
 
 Both use the same [signing](/partner-api/authentication) and the same [error format](/partner-api/errors).

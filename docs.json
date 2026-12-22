@@ -10,7 +10,67 @@
   "favicon": "/favicon.svg",
   "logo": {
     "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
+    "dark": "/logo/dark.png",
+    "href": "https://wysemarket.com"
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Partner login",
+        "href": "https://affiliate.wysemarket.com/portal/login"
+      },
+      {
+        "label": "Support",
+        "href": "mailto:support@wysemarket.com"
+      }
+    ]
+  },
+  "footer": {
+    "links": [
+      {
+        "header": "Legal",
+        "items": [
+          {
+            "label": "Privacy policy",
+            "href": "https://wysemarket.com/#policy"
+          },
+          {
+            "label": "Terms of use",
+            "href": "https://wysemarket.com/#terms"
+          }
+        ]
+      },
+      {
+        "header": "Partners",
+        "items": [
+          {
+            "label": "Wyse Partner terms",
+            "href": "https://affiliate.wysemarket.com/programme"
+          },
+          {
+            "label": "Wyse Market Maker terms",
+            "href": "https://affiliate.wysemarket.com/portal/maker-terms"
+          },
+          {
+            "label": "Partner portal",
+            "href": "https://affiliate.wysemarket.com/portal/login"
+          }
+        ]
+      },
+      {
+        "header": "Contact",
+        "items": [
+          {
+            "label": "support@wysemarket.com",
+            "href": "mailto:support@wysemarket.com"
+          },
+          {
+            "label": "wysemarket.com",
+            "href": "https://wysemarket.com"
+          }
+        ]
+      }
+    ]
   },
   "navigation": {
     "tabs": [
@@ -27,8 +87,17 @@
             "group": "Get started",
             "pages": [
               "partner-api/introduction",
+              "partner-api/concepts",
               "partner-api/authentication",
+              "partner-api/money-and-fees",
               "partner-api/errors"
+            ]
+          },
+          {
+            "group": "Demand partners",
+            "pages": [
+              "demand-partners/overview",
+              "demand-partners/quickstart"
             ]
           },
           {
@@ -71,6 +140,13 @@
             ]
           },
           {
+            "group": "Market makers",
+            "pages": [
+              "market-makers/overview",
+              "market-makers/quickstart"
+            ]
+          },
+          {
             "group": "Market makers: See things",
             "pages": [
               "market-makers/accounts",
@@ -110,6 +186,13 @@
               "market-makers/events",
               "market-makers/wallet",
               "market-makers/transfers"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "partner-api/funding",
+              "partner-api/webhooks"
             ]
           }
         ]

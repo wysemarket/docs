@@ -1,0 +1,33 @@
+---
+title: "Quickstart"
+description: "From a new key to your first trade, in eight calls"
+---
+
+Before you start, make an API key in the partner portal and top up your organisation wallet. Every call must be [signed](/partner-api/authentication).
+
+<Steps>
+  <Step title="Register a customer">
+    [`POST /v1/accounts`](/demand-partners/register) with your own id as `external_ref`. Keep the `account_id`.
+  </Step>
+  <Step title="Record their identity check">
+    [`POST /v1/accounts/{account_id}/attestations`](/demand-partners/attest) with `screening` set to `clear`. A customer cannot buy without it.
+  </Step>
+  <Step title="Find a market">
+    [`GET /v1/markets`](/demand-partners/markets). Pick a `market_id` that is open.
+  </Step>
+  <Step title="Preview the trade">
+    [`POST /v1/previews`](/demand-partners/preview) to show your customer what they would get.
+  </Step>
+  <Step title="Get a quote">
+    [`POST /v1/quotes`](/demand-partners/quote). Your organisation wallet pays for a BUY, so top it up first. The price is held for a short time.
+  </Step>
+  <Step title="Place the trade">
+    [`POST /v1/executions`](/demand-partners/execute) with the `quote_id` and your own `reservation_reference`. Do it before the quote expires.
+  </Step>
+  <Step title="Check the trade">
+    [`GET /v1/executions/{execution_id}`](/demand-partners/trade) until it is done, or wait for your [webhook](/partner-api/webhooks).
+  </Step>
+  <Step title="See the result">
+    [`GET /v1/accounts/{account_id}/positions`](/demand-partners/positions) and [`.../transactions`](/demand-partners/transactions).
+  </Step>
+</Steps>
