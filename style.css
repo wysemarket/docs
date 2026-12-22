@@ -1,0 +1,13 @@
+/* Slightly smaller text across the whole site. Mintlify sizes everything in rem, so this scales it all. */
+html {
+  font-size: 14.5px;
+}
+
+/* "The basics" cards on the home page: smaller title and text. */
+.card-group[style*="--cols:3"] [data-component-part="card-title"] {
+  font-size: 0.9rem;
+}
+.card-group[style*="--cols:3"] [data-component-part="card-content"] {
+  font-size: 0.8rem;
+  line-height: 1.35rem;
+}

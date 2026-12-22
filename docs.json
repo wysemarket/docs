@@ -17,7 +17,7 @@
     "links": [
       {
         "label": "Partner login",
-        "href": "https://affiliate.wysemarket.com/portal/login"
+        "href": "https://affiliate.wysemarket.com/login"
       },
       {
         "label": "Support",
@@ -53,7 +53,7 @@
           },
           {
             "label": "Partner portal",
-            "href": "https://affiliate.wysemarket.com/portal/login"
+            "href": "https://affiliate.wysemarket.com/login"
           }
         ]
       },
@@ -61,7 +61,7 @@
         "header": "Contact",
         "items": [
           {
-            "label": "support@wysemarket.com",
+            "label": "Contact us",
             "href": "mailto:support@wysemarket.com"
           },
           {
